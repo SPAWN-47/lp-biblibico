@@ -1,0 +1,2612 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>App Devocionalzinho Kids | O App Cristão Nº1</title>
+
+    <meta name="description" content="O App que transforma o tempo de tela em tempo com Deus. Vídeos, tarefas e histórias bíblicas para crianças.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate icon" href="favicon.svg">
+
+    <!-- Tailwind CSS -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    
+
+    <!-- FontAwesome -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Fonts -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Fredoka+One&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+    <script>
+
+        tailwind.config = {
+
+            theme: {
+
+                extend: {
+
+                    colors: {
+
+                        'brand-orange': '#FF6B35', 
+
+                        'brand-blue': '#2EC4B6',   
+
+                        'brand-yellow': '#FFD166', 
+
+                        'brand-white': '#FDFFFC',  
+
+                        'brand-dark': '#011627',
+
+                        'brand-green': '#27AE60',
+
+                        'christmas-red': '#D32F2F',
+
+                        'christmas-gold': '#FFD700'
+
+                    },
+
+                    fontFamily: {
+
+                        'title': ['"Fredoka One"', '"Baloo 2"', 'cursive'],
+
+                        'body': ['"Nunito"', 'sans-serif'],
+
+                    },
+
+                    backgroundImage: {
+
+                        'hero-pattern': "url('data:image/svg+xml,%3Csvg width=\\'60\\' height=\\'60\\' viewBox=\\'0 0 60 60\\' xmlns=\\\'http://www.w3.org/2000/svg\\'%3E%3Cg fill=\\\'none\\' fill-rule=\\\'evenodd\\'%3E%3Cg fill=\\\'%23ffffff\\' fill-opacity=\\\'0.1\\'%3E%3Cpath d=\\\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')",
+
+                    },
+
+                    animation: {
+
+                        'float': 'float 6s ease-in-out infinite',
+
+                        'float-delayed': 'float 7s ease-in-out 2s infinite',
+
+                        'float-fast': 'float 5s ease-in-out 1s infinite',
+
+                        'scroll': 'scroll 20s linear infinite',
+
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+
+                        'pulse-glow': 'pulse-glow 3s infinite',
+
+                    'carousel': 'carousel 50s linear infinite',
+
+                    'carousel-jornada': 'carousel-jornada 45s linear infinite',
+
+                    'carousel-natal': 'carousel-natal 12s linear infinite',
+
+                    'bounce-slow': 'bounce 3s infinite',
+
+                    'carousel-testimonials': 'carousel-testimonials 30s linear infinite',
+
+                    'shine': 'shine 3s ease-in-out infinite',
+
+                    },
+
+                    keyframes: {
+
+                        float: {
+
+                            '0%, 100%': { transform: 'translateY(0)' },
+
+                            '50%': { transform: 'translateY(-20px)' },
+
+                        },
+
+                        scroll: {
+
+                            '0%': { transform: 'translateX(0)' },
+
+                            '100%': { transform: 'translateX(-33.333%)' },
+
+                        },
+
+                        carousel: {
+
+                            '0%': { transform: 'translateX(0)' },
+
+                            '100%': { transform: 'translateX(-50%)' },
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    </script>
+
+    <style>
+
+        /* Proteção Anti-Cópia */
+        * {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        img {
+            pointer-events: none;
+            -webkit-user-drag: none;
+            -khtml-user-drag: none;
+            -moz-user-drag: none;
+            -o-user-drag: none;
+            user-drag: none;
+        }
+
+        body { font-family: 'Nunito', sans-serif; scroll-behavior: smooth; }
+
+        
+
+        .phone-mockup {
+
+            border: 10px solid #011627;
+
+            border-radius: 30px;
+
+            overflow: hidden;
+
+            position: relative;
+
+            background: #fff;
+
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+
+            aspect-ratio: 9/19;
+
+            width: 100%;
+
+            max-width: 280px;
+
+        }
+
+        .phone-notch {
+
+            position: absolute;
+
+            top: 0; left: 50%;
+
+            transform: translateX(-50%);
+
+            width: 40%; height: 20px;
+
+            background: #011627;
+
+            border-bottom-left-radius: 10px;
+
+            border-bottom-right-radius: 10px;
+
+            z-index: 20;
+
+        }
+
+        .cta-button {
+
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+
+        }
+
+        .cta-button:hover {
+
+            transform: translateY(-4px) scale(1.02);
+
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+
+            filter: brightness(1.1);
+
+        }
+
+        .scroll-container {
+
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+
+            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+
+        }
+
+        .feature-card:hover .icon-box {
+
+            transform: scale(1.1) rotate(5deg);
+
+        }
+
+        /* Custom Scrollbar for horizontal sections */
+
+        .snap-x::-webkit-scrollbar { display: none; }
+
+        .snap-x { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .blob {
+
+            position: absolute;
+
+            filter: blur(40px);
+
+            z-index: 0;
+
+            opacity: 0.4;
+
+        }
+
+        .carousel-container {
+
+            mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+
+            -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+
+        }
+
+        @keyframes carousel {
+
+            0% { transform: translateX(0); }
+
+            100% { transform: translateX(calc(-50% - 12px)); }
+
+        }
+
+        @keyframes carousel-jornada {
+
+            0% { transform: translateX(0); }
+
+            100% { transform: translateX(-33.333%); }
+        
+        }
+
+        @keyframes carousel-natal {
+
+            0% { transform: translateX(0); }
+
+            100% { transform: translateX(-33.333%); }
+                
+        }
+
+        @keyframes carousel-testimonials {
+
+            0% { transform: translateX(0); }
+
+            100% { transform: translateX(-50%); }
+
+        }
+
+
+        @keyframes pulse-glow {
+                    
+            0%, 100% { opacity: 1; transform: scale(1); }
+
+            50% { opacity: .8; transform: scale(1.05); }
+
+        }
+
+        .text-shadow { text-shadow: 2px 2px 0px rgba(0,0,0,0.2); }
+
+        .text-stroke { -webkit-text-stroke: 1px rgba(0,0,0,0.1); }
+
+        /* Glass Effect */
+
+        .glass-panel {
+
+            background: rgba(255, 255, 255, 0.15);
+
+            backdrop-filter: blur(12px);
+
+            border: 1px solid rgba(255, 255, 255, 0.3);
+                    
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+
+        }
+
+        @keyframes shimmer {
+
+            0% { left: -100%; }
+
+            100% { left: 100%; }
+
+        }
+
+        @keyframes shine {
+
+            0% { transform: translateX(-100%); }
+
+            100% { transform: translateX(100%); }
+
+        }
+
+        .check-circle {
+                    
+            width: 20px; height: 20px;
+
+            background: #27AE60;
+
+            border-radius: 50%;
+
+            display: flex; align-items: center; justify-content: center;
+
+            color: white; font-size: 10px; flex-shrink: 0;
+
+        }
+
+        .cross-circle {
+
+            width: 20px; height: 20px;
+
+            background: #E0E0E0;
+
+            border-radius: 50%;
+
+            display: flex; align-items: center; justify-content: center;
+
+            color: #757575; font-size: 10px; flex-shrink: 0;
+
+        }
+
+    </style>
+
+</head>
+
+<body class="bg-brand-white text-brand-dark overflow-x-hidden">
+    <!-- Mobile Redirect Script -->
+    <script>
+        // Detecta se é dispositivo mobile
+        if (window.innerWidth <= 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+            // Redireciona para versão mobile
+            window.location.href = 'mobile.html';
+        }
+    </script>
+
+    <!-- ANNOUNCEMENT BAR -->
+
+    <div class="relative bg-gradient-to-r from-christmas-red via-red-600 to-christmas-red text-white text-center py-3 md:py-4 text-lg md:text-lg font-bold uppercase tracking-wider flex justify-center items-center gap-3 sticky top-0 z-50 shadow-lg overflow-hidden">
+
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width=\"60\" height=\"60\" viewBox=\"0 0 60 60\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cg fill=\"none\" fill-rule=\"evenodd\"%3E%3Cg fill=\"%23ffffff\" fill-opacity=\"1\"%3E%3Cpath d=\"M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+                    </div>
+
+        <!-- Content -->
+        <div class="relative z-10 flex items-center gap-3 flex-wrap justify-center px-4">
+            <i class="fas fa-gift text-christmas-gold text-lg md:text-xl animate-bounce"></i>
+            <span class="drop-shadow-md">Especial de Natal Incluso: Módulo Festivo!</span>
+            <i class="fas fa-gift text-christmas-gold text-lg md:text-xl animate-bounce" style="animation-delay: 0.3s;"></i>
+        </div>
+        
+        <!-- Shine Effect -->
+        <div class="absolute inset-0 -translate-x-full animate-shine bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+                    </div>
+
+    <!-- HERO SECTION -->
+
+    <header class="relative min-h-screen flex items-center justify-center overflow-hidden bg-brand-blue">
+
+        <!-- 1. BACKGROUND MAGIC (Realistic Sky Blue) -->
+        <div class="absolute inset-0 bg-gradient-to-b from-sky-700 via-sky-600 to-blue-500 z-0"></div>
+        
+        <!-- Realistic Clouds - Nuvens Realistas e Infantis -->
+        <!-- Cloud 1 - Top Left -->
+        <div class="absolute top-16 left-8 animate-float-fast opacity-70">
+            <svg width="180" height="100" viewBox="0 0 180 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="40" cy="50" rx="35" ry="30" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="70" cy="45" rx="40" ry="35" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="100" cy="50" rx="35" ry="30" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="65" cy="60" rx="45" ry="25" fill="white" fill-opacity="0.85"/>
+            </svg>
+        </div>
+        
+        <!-- Cloud 2 - Top Center -->
+        <div class="absolute top-24 left-1/3 animate-float-delayed opacity-65">
+            <svg width="160" height="90" viewBox="0 0 160 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="30" cy="45" rx="30" ry="25" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="60" cy="40" rx="35" ry="30" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="90" cy="45" rx="30" ry="25" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="60" cy="55" rx="40" ry="20" fill="white" fill-opacity="0.85"/>
+            </svg>
+        </div>
+        
+        <!-- Cloud 3 - Top Right -->
+        <div class="absolute top-12 right-12 animate-float-fast opacity-60">
+            <svg width="200" height="110" viewBox="0 0 200 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="45" cy="55" rx="40" ry="35" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="80" cy="50" rx="45" ry="40" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="115" cy="55" rx="40" ry="35" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="80" cy="65" rx="50" ry="30" fill="white" fill-opacity="0.85"/>
+            </svg>
+                                    </div>
+
+        <!-- Cloud 4 - Middle Left -->
+        <div class="absolute top-1/3 left-4 animate-float opacity-55">
+            <svg width="150" height="85" viewBox="0 0 150 85" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="25" cy="42" rx="28" ry="24" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="55" cy="38" rx="32" ry="28" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="85" cy="42" rx="28" ry="24" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="55" cy="52" rx="38" ry="18" fill="white" fill-opacity="0.85"/>
+            </svg>
+        </div>
+        
+        <!-- Cloud 5 - Middle Right -->
+        <div class="absolute top-1/2 right-8 animate-float-delayed opacity-50">
+            <svg width="170" height="95" viewBox="0 0 170 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="35" cy="47" rx="32" ry="28" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="65" cy="42" rx="38" ry="33" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="95" cy="47" rx="32" ry="28" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="65" cy="57" rx="42" ry="22" fill="white" fill-opacity="0.85"/>
+            </svg>
+                                    </div>
+
+        <!-- Cloud 6 - Bottom Left -->
+        <div class="absolute bottom-32 left-1/4 animate-float-fast opacity-60">
+            <svg width="190" height="105" viewBox="0 0 190 105" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="42" cy="52" rx="38" ry="33" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="75" cy="47" rx="43" ry="38" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="108" cy="52" rx="38" ry="33" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="75" cy="62" rx="48" ry="28" fill="white" fill-opacity="0.85"/>
+            </svg>
+                                    </div>
+
+        <!-- Cloud 7 - Bottom Right -->
+        <div class="absolute bottom-20 right-16 animate-float opacity-55">
+            <svg width="165" height="92" viewBox="0 0 165 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="33" cy="46" rx="30" ry="26" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="63" cy="41" rx="36" ry="31" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="93" cy="46" rx="30" ry="26" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="63" cy="56" rx="40" ry="20" fill="white" fill-opacity="0.85"/>
+            </svg>
+                                    </div>
+
+        <!-- Cloud 8 - Center (Large) -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-float-delayed opacity-40">
+            <svg width="220" height="120" viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="50" cy="60" rx="45" ry="40" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="90" cy="55" rx="50" ry="45" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="130" cy="60" rx="45" ry="40" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="90" cy="70" rx="55" ry="32" fill="white" fill-opacity="0.85"/>
+            </svg>
+                                </div>
+
+        <!-- CONTENT CONTAINER -->
+        <div class="container mx-auto px-6 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center pt-4 pb-10">
+            
+            <!-- LEFT: COPYWRITING (Agressiva/Dor) -->
+            <div class="text-center lg:text-left">
+                <!-- Tag -->
+                <div class="inline-flex items-center gap-2 bg-green-500/20 border border-green-600/30 text-white px-4 py-1.5 rounded-full text-lg font-bold uppercase tracking-wider mb-6 backdrop-blur-sm">
+                    <span class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
+                    Chega de Telas Vazias
+                            </div>
+
+                <h1 class="font-title text-5xl md:text-7xl leading-[0.9] text-white drop-shadow-md mb-6">
+                    Troque o <span class="text-brand-yellow text-stroke">vício</span> por uma 
+                    <span class="relative inline-block">
+                        <span class="absolute inset-0 bg-brand-orange transform skew-y-1 rounded-lg shadow-lg"></span>
+                        <span class="relative px-5 py-1 text-white whitespace-nowrap">Jornada com Jesus</span>
+                    </span>
+                </h1>
+                
+                <p class="text-white text-2xl md:text-3xl font-bold mb-10 max-w-lg mx-auto lg:mx-0 leading-relaxed drop-shadow-lg">
+                    Onde respeitar pai e mãe é a missão principal para vencer no jogo.
+                </p>
+
+                <!-- CTA BUTTON -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <a href="#offer" class="group relative bg-brand-orange hover:bg-orange-500 text-white text-xl font-black py-5 px-10 rounded-2xl shadow-[0_10px_0_rgb(194,65,12)] active:shadow-none active:translate-y-[10px] transition-all duration-150 overflow-hidden flex items-center justify-center">
+                        <span class="relative z-10 flex items-center gap-3 whitespace-nowrap">
+                            COMEÇAR AVENTURA
+                            <i class="fas fa-play bg-white/20 p-1 rounded-full text-lg group-hover:scale-125 transition"></i>
+                        </span>
+                        <!-- Shine Effect -->
+                        <div class="absolute top-0 -left-full w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent skew-x-12 group-hover:animate-[shimmer_1s_infinite]"></div>
+                    </a>
+                                </div>
+
+                <!-- Social Proof Mini -->
+                <div class="mt-8 flex items-center justify-center lg:justify-start gap-3 opacity-90">
+                    <div class="flex -space-x-3">
+                        <img src="https://i.pravatar.cc/100?img=5" class="w-10 h-10 rounded-full border-2 border-white" alt="Mãe 1">
+                        <img src="https://i.pravatar.cc/100?img=12" class="w-10 h-10 rounded-full border-2 border-white" alt="Mãe 2">
+                        <img src="https://i.pravatar.cc/100?img=9" class="w-10 h-10 rounded-full border-2 border-white" alt="Mãe 3">
+                    </div>
+                    <p class="text-white text-lg font-bold shadow-black drop-shadow-sm">
+                        Aprovado por +1.200<br>mães cristãs
+                    </p>
+                </div>
+                            </div>
+
+            <!-- RIGHT: 3D EXPLOSIVE MOCKUP -->
+            <div class="relative w-full max-w-md mx-auto h-[600px] flex items-center justify-center perspective-1000">
+
+                <!-- Background Glow behind phone -->
+                <div class="absolute inset-0 bg-brand-yellow/30 blur-[60px] rounded-full animate-pulse-glow"></div>
+
+                <!-- FLOATING ELEMENTS (The "Pop-out" Effect) -->
+
+                <!-- 1. Floating Badge (Top Right) -->
+                <div class="absolute top-10 -right-4 z-30 animate-float-delayed">
+                    <div class="bg-white p-3 rounded-2xl shadow-xl border-b-4 border-gray-200 transform rotate-12 flex flex-col items-center">
+                        <div class="text-4xl">🏆</div>
+                        <span class="text-[10px] font-bold text-brand-dark uppercase mt-1">Conquista!</span>
+                                    </div>
+                                </div>
+
+                <!-- 2. Floating Character/Gift (Bottom Left) -->
+                <div class="absolute bottom-20 -left-8 z-30 animate-float">
+                    <div class="bg-white p-3 rounded-2xl shadow-xl border-b-4 border-gray-200 transform -rotate-6 flex items-center gap-3">
+                        <div class="bg-brand-orange text-white w-10 h-10 rounded-lg flex items-center justify-center text-xl"><i class="fas fa-gift"></i></div>
+                                    <div>
+                            <p class="text-[10px] text-gray-400 font-bold uppercase">Prêmio</p>
+                            <p class="text-lg font-bold text-brand-dark leading-none">Desenho<br>Liberado</p>
+                                    </div>
+                                    </div>
+                                    </div>
+
+                <!-- 3. XP Pill (Top Left) -->
+                <div class="absolute top-32 -left-4 z-30 animate-float-fast">
+                    <div class="bg-brand-dark text-brand-yellow px-4 py-2 rounded-full font-title font-bold text-lg shadow-lg border-2 border-brand-yellow transform -rotate-12">
+                        +500 XP
+                                </div>
+                                </div>
+
+                <!-- MAIN PHONE MOCKUP -->
+                <div class="relative z-20 w-72 h-[550px] bg-brand-dark rounded-[3rem] border-[8px] border-brand-dark shadow-2xl overflow-hidden transform transition hover:scale-105 duration-500 hover:rotate-0 rotate-2">
+                    <!-- Screen Content -->
+                    <div class="w-full h-full bg-gradient-to-b from-blue-100 to-amber-50 flex flex-col relative overflow-hidden">
+
+                        <!-- Background Map Texture -->
+                        <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml,%3Csvg width=\\'60\\' height=\\'60\\' viewBox=\\'0 0 60 60\\' xmlns=\\\'http://www.w3.org/2000/svg\\'%3E%3Cg fill=\\\'none\\' fill-rule=\\\'evenodd\\'%3E%3Cg fill=\\\'%23d97706\\' fill-opacity=\\\'0.3\\'%3E%3Cpath d=\\\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+
+                        <!-- App Header -->
+                        <div class="bg-gradient-to-r from-amber-600 to-amber-500 p-4 pb-6 rounded-b-2xl shadow-lg z-10">
+                            <div class="flex justify-between items-center text-white">
+                                <div class="flex gap-2 items-center">
+                                    <div class="w-10 h-10 bg-white rounded-full border-2 border-amber-200 flex items-center justify-center text-xl shadow-md">👦</div>
+                                    <div>
+                                        <p class="text-[9px] font-bold uppercase opacity-90">Nível 2</p>
+                                        <p class="font-title leading-none text-lg">Davi</p>
+                                    </div>
+                                </div>
+                                <div class="bg-black/20 px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-md">
+                                    <i class="fas fa-star text-amber-200 text-lg"></i>
+                                    <span class="text-lg font-bold">850</span>
+                                </div>
+                            </div>
+                                </div>
+
+                        <!-- Treasure Map Content -->
+                        <div class="flex-1 relative z-0 p-4 overflow-hidden">
+                            <!-- Map Path (Curved Treasure Trail) -->
+                            <svg class="absolute inset-0 w-full h-full" style="pointer-events: none;">
+                                <path d="M 50 80 Q 80 120, 100 180 Q 120 240, 140 300 Q 160 360, 180 400" 
+                                      stroke="#d97706" 
+                                      stroke-width="3" 
+                                      fill="none" 
+                                      stroke-dasharray="5,5" 
+                                      opacity="0.6"/>
+                                <path d="M 180 400 Q 200 440, 220 480" 
+                                      stroke="#d97706" 
+                                      stroke-width="3" 
+                                      fill="none" 
+                                      stroke-dasharray="5,5" 
+                                      opacity="0.4"/>
+                            </svg>
+
+                            <!-- Map Islands/Stops -->
+                            <div class="relative h-full flex flex-col items-center justify-center gap-6">
+                                
+                                <!-- Stop 1: Completed (Top) -->
+                                <div class="relative z-10">
+                                    <div class="w-14 h-14 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full border-4 border-white shadow-xl flex items-center justify-center text-white text-lg relative">
+                                        <i class="fas fa-check"></i>
+                                </div>
+                                    <!-- Island decoration -->
+                                    <div class="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-16 h-4 bg-amber-300 rounded-full opacity-60"></div>
+                                    <div class="absolute -top-1 -right-1 text-lg">🏝️</div>
+                            </div>
+
+                                <!-- Stop 2: Current (Active) - Middle -->
+                                <div class="relative z-10">
+                                    <div class="w-20 h-20 bg-gradient-to-br from-orange-500 to-red-600 rounded-full border-4 border-white shadow-2xl flex items-center justify-center text-white text-2xl relative animate-pulse">
+                                        <i class="fas fa-play"></i>
+                        </div>
+                                    <!-- Treasure chest decoration -->
+                                    <div class="absolute -bottom-3 left-1/2 transform -translate-x-1/2 text-2xl">💎</div>
+                                    <div class="absolute -top-2 -left-2 text-lg">🗺️</div>
+                                    <!-- Tooltip -->
+                                    <div class="absolute -top-10 left-1/2 transform -translate-x-1/2 bg-white text-brand-dark text-[9px] font-bold px-2.5 py-1 rounded-full shadow-lg whitespace-nowrap border border-amber-200">
+                                        Dia 5: A Arca
+                                    </div>
+                    </div>
+
+                                <!-- Stop 3: Locked (Bottom) -->
+                                <div class="relative z-10">
+                                    <div class="w-14 h-14 bg-gradient-to-br from-gray-300 to-gray-400 rounded-full border-4 border-gray-200 shadow-inner flex items-center justify-center text-gray-700 text-lg relative">
+                                        <i class="fas fa-lock"></i>
+                                    </div>
+                                    <!-- Island decoration -->
+                                    <div class="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-16 h-4 bg-gray-300 rounded-full opacity-40"></div>
+                                    <div class="absolute -top-1 -right-1 text-lg opacity-50">🏝️</div>
+                </div>
+
+                                <!-- Decorative Elements -->
+                                <div class="absolute top-20 left-8 text-lg opacity-40">⛵</div>
+                                <div class="absolute bottom-32 right-12 text-lg opacity-30">🗺️</div>
+                                <div class="absolute top-40 right-8 text-lg opacity-50">⭐</div>
+                            </div>
+            </div>
+
+                        <!-- Bottom Nav -->
+                        <div class="bg-white p-3 flex justify-around text-xl text-gray-400 relative z-20 shadow-[0_-5px_20px_rgba(0,0,0,0.08)] border-t border-gray-100">
+                            <i class="fas fa-map text-brand-blue"></i>
+                            <i class="fas fa-gem text-amber-500"></i>
+                            <i class="fas fa-user text-gray-400"></i>
+                        </div>
+                    </div>
+        </div>
+
+            </div>
+        </div>
+
+    </header>
+
+    <!-- MARQUEE (VALUES) -->
+
+    <div class="bg-brand-yellow py-3 overflow-hidden border-y-4 border-brand-dark rotate-1 shadow-md mb-12 relative z-20 transform -translate-y-8">
+
+        <div class="scroll-container flex w-full overflow-hidden">
+
+            <div class="flex animate-scroll whitespace-nowrap" style="width: fit-content;">
+
+                <!-- First set -->
+                <span class="mx-6 font-title text-brand-dark text-xl uppercase"><i class="fas fa-star text-white"></i> Obediência</span>
+
+                <span class="mx-6 font-title text-brand-dark text-xl uppercase"><i class="fas fa-heart text-white"></i> Amor</span>
+
+                <span class="mx-6 font-title text-brand-dark text-xl uppercase"><i class="fas fa-praying-hands text-white"></i> Gratidão</span>
+
+                <span class="mx-6 font-title text-brand-dark text-xl uppercase"><i class="fas fa-smile text-white"></i> Alegria</span>
+
+                <span class="mx-6 font-title text-brand-dark text-xl uppercase"><i class="fas fa-users text-white"></i> Família</span>
+
+                <span class="mx-6 font-title text-brand-dark text-xl uppercase"><i class="fas fa-dove text-white"></i> Paz</span>
+
+                <!-- Second set (for seamless loop) -->
+                <span class="mx-6 font-title text-brand-dark text-xl uppercase"><i class="fas fa-star text-white"></i> Obediência</span>
+
+                <span class="mx-6 font-title text-brand-dark text-xl uppercase"><i class="fas fa-heart text-white"></i> Amor</span>
+
+                <span class="mx-6 font-title text-brand-dark text-xl uppercase"><i class="fas fa-praying-hands text-white"></i> Gratidão</span>
+
+                <span class="mx-6 font-title text-brand-dark text-xl uppercase"><i class="fas fa-smile text-white"></i> Alegria</span>
+
+                <span class="mx-6 font-title text-brand-dark text-xl uppercase"><i class="fas fa-users text-white"></i> Família</span>
+
+                <span class="mx-6 font-title text-brand-dark text-xl uppercase"><i class="fas fa-dove text-white"></i> Paz</span>
+
+                <!-- Third set (extra for smooth transition) -->
+                <span class="mx-6 font-title text-brand-dark text-xl uppercase"><i class="fas fa-star text-white"></i> Obediência</span>
+
+                <span class="mx-6 font-title text-brand-dark text-xl uppercase"><i class="fas fa-heart text-white"></i> Amor</span>
+
+                <span class="mx-6 font-title text-brand-dark text-xl uppercase"><i class="fas fa-praying-hands text-white"></i> Gratidão</span>
+
+                <span class="mx-6 font-title text-brand-dark text-xl uppercase"><i class="fas fa-smile text-white"></i> Alegria</span>
+
+                <span class="mx-6 font-title text-brand-dark text-xl uppercase"><i class="fas fa-users text-white"></i> Família</span>
+
+                <span class="mx-6 font-title text-brand-dark text-xl uppercase"><i class="fas fa-dove text-white"></i> Paz</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- COMPARISON SECTION -->
+
+    <section class="py-16 container mx-auto px-4">
+
+        <div class="text-center mb-12">
+
+            <h2 class="font-title text-3xl md:text-4xl text-brand-dark mb-4">O Que Seu Filho Está Consumindo?</h2>
+
+            <p class="text-gray-700 max-w-2xl mx-auto text-lg">As telas não vão sumir, mas você pode escolher quem está ensinando seu filho. Qual caminho você prefere?</p>
+
+        </div>
+
+        <div class="relative flex flex-col md:flex-row gap-6 md:gap-8 items-stretch justify-center max-w-5xl mx-auto">
+
+            <!-- Lado Ruim - O Mundo (Mais preenchido) -->
+            <div class="flex-1 bg-gray-100 rounded-3xl p-6 border border-gray-300 opacity-90 hover:opacity-100 transition-opacity">
+
+                <div class="flex items-center space-x-3 mb-6 text-gray-700">
+                    <div class="p-2 bg-gray-200 rounded-xl">
+                        <i class="fas fa-gamepad text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-title">YouTube / Jogos</h3>
+                </div>
+
+                <ul class="space-y-4 mb-4">
+                    <li class="flex items-start space-x-2 text-gray-700 text-lg md:text-lg font-medium">
+                        <i class="fas fa-times-circle text-red-500 mt-0.5 flex-shrink-0 text-lg"></i>
+                        <span>Vídeos viciantes e sem fim (Dopamina barata)</span>
+                    </li>
+                    <li class="flex items-start space-x-2 text-gray-700 text-lg md:text-lg font-medium">
+                        <i class="fas fa-times-circle text-red-500 mt-0.5 flex-shrink-0 text-lg"></i>
+                        <span>Desenhos com agendas ocultas e mensagens duvidosas</span>
+                    </li>
+                    <li class="flex items-start space-x-2 text-gray-700 text-lg md:text-lg font-medium">
+                        <i class="fas fa-times-circle text-red-500 mt-0.5 flex-shrink-0 text-lg"></i>
+                        <span>Gera ansiedade, agitação e desobediência</span>
+                    </li>
+                    <li class="flex items-start space-x-2 text-gray-700 text-lg md:text-lg font-medium">
+                        <i class="fas fa-times-circle text-red-500 mt-0.5 flex-shrink-0 text-lg"></i>
+                        <span>Isolamento da família (Cada um na sua tela)</span>
+                    </li>
+                    <!-- Novos Medos Adicionados -->
+                    <li class="flex items-start space-x-2 text-gray-700 text-lg md:text-lg font-medium">
+                        <i class="fas fa-times-circle text-red-500 mt-0.5 flex-shrink-0 text-lg"></i>
+                        <span>Exposição precoce a temas impróprios e adultos</span>
+                    </li>
+                    <li class="flex items-start space-x-2 text-gray-700 text-lg md:text-lg font-medium">
+                        <i class="fas fa-times-circle text-red-500 mt-0.5 flex-shrink-0 text-lg"></i>
+                        <span>Influenciadores que zombam da fé cristã</span>
+                    </li>
+                    <li class="flex items-start space-x-2 text-gray-700 text-lg md:text-lg font-medium">
+                        <i class="fas fa-times-circle text-red-500 mt-0.5 flex-shrink-0 text-lg"></i>
+                        <span>Pesadelos noturnos e medo do escuro</span>
+                    </li>
+                </ul>
+
+            </div>
+
+            <!-- Lado Bom - O App (Destaque) -->
+            <div class="flex-1 bg-white rounded-3xl p-8 border-4 border-brand-green shadow-2xl relative transform md:-translate-y-4 z-10 flex flex-col">
+
+                <div class="absolute -top-5 left-1/2 transform -translate-x-1/2 bg-brand-green text-white px-6 py-1 rounded-full text-lg font-bold tracking-wider shadow-sm">
+                    RECOMENDADO
+                </div>
+
+                <div class="flex items-center space-x-4 mb-6 text-brand-green">
+                    <div class="p-3 bg-brand-green/10 rounded-2xl">
+                        <i class="fas fa-heart text-brand-green text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold font-title">App Devocionalzinho Kids</h3>
+                </div>
+
+                <ul class="space-y-4 mb-8 flex-grow">
+                    <li class="flex items-start space-x-3 text-gray-700 font-medium">
+                        <i class="fas fa-check-circle text-brand-green mt-1 flex-shrink-0 text-xl"></i>
+                        <span>Princípios Bíblicos divertidos e memoráveis</span>
+                    </li>
+                    <li class="flex items-start space-x-3 text-gray-700 font-medium">
+                        <i class="fas fa-check-circle text-brand-green mt-1 flex-shrink-0 text-xl"></i>
+                        <span>Tempo de tela limitado, útil e com propósito</span>
+                    </li>
+                    <li class="flex items-start space-x-3 text-gray-700 font-medium">
+                        <i class="fas fa-check-circle text-brand-green mt-1 flex-shrink-0 text-xl"></i>
+                        <span>Incentiva a obediência e honra aos pais</span>
+                    </li>
+                    <li class="flex items-start space-x-3 text-gray-700 font-medium">
+                        <i class="fas fa-check-circle text-brand-green mt-1 flex-shrink-0 text-xl"></i>
+                        <span>Gera conversas profundas em família no jantar</span>
+                    </li>
+                </ul>
+
+                <a href="#offer" class="group relative w-full bg-brand-orange hover:bg-orange-500 text-white font-black py-5 px-10 rounded-2xl shadow-[0_10px_0_rgb(194,65,12)] active:shadow-none active:translate-y-[10px] transition-all duration-150 overflow-hidden flex items-center justify-center gap-3">
+                    <span class="relative z-10 uppercase whitespace-nowrap">Quero Escolher o Melhor Caminho</span>
+                    <i class="fas fa-play bg-white/20 p-2 rounded-full text-lg group-hover:scale-125 transition relative z-10"></i>
+                    <div class="absolute top-0 -left-full w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent skew-x-12 group-hover:animate-[shimmer_1s_infinite]"></div>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CAROUSEL: HOW IT WORKS -->
+
+    <section class="py-12 sm:py-16 lg:py-24 bg-blue-50 relative overflow-hidden">
+
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+
+            <!-- Header -->
+            <div class="text-center mb-8 sm:mb-10 lg:mb-12">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 mb-4 bg-brand-orange/10 border border-brand-orange/30 rounded-full">
+                    <i class="fas fa-heart text-brand-orange text-lg"></i>
+                    <span class="text-brand-orange font-bold tracking-wider text-lg uppercase">Jornada Diária</span>
+                </div>
+                <h2 class="font-title text-2xl sm:text-3xl lg:text-4xl text-brand-dark mb-3">
+                    Como funciona a <span class="text-brand-orange">Jornada Diária</span>?
+                </h2>
+                <p class="text-gray-700 text-lg max-w-2xl mx-auto">
+                    Descubra os passos que transformam o tempo de tela em aprendizado bíblico divertido
+                </p>
+            </div>
+
+            <!-- Carousel Container -->
+            <div class="relative">
+                <!-- Carousel -->
+                <div class="overflow-hidden">
+                    <div class="flex animate-carousel-jornada gap-4 sm:gap-6 lg:gap-8" style="width: fit-content;">
+
+                <!-- Step 1 -->
+                        <div class="flex-shrink-0 w-[280px] sm:w-[320px] lg:w-[400px] group">
+                            <div class="flex flex-col h-[350px] sm:h-[400px] lg:h-[500px] rounded-xl overflow-hidden border-2 border-brand-blue/30 group-hover:border-brand-blue/70 transition-all duration-500">
+                                <!-- Image -->
+                                <div class="relative flex-1 overflow-hidden bg-transparent">
+                                    <img 
+                                        src="imagens/assistir.jpg" 
+                                        alt="Assistir - Criança assistindo vídeo educativo" 
+                                        class="w-full h-full object-contain"
+                                        loading="lazy"
+                                    />
+                                </div>
+                                
+                                <!-- Content -->
+                                <div class="p-4 sm:p-5 lg:p-6 bg-white">
+                                    <div class="inline-block px-3 py-1 mb-2 bg-blue-600 rounded-lg text-lg font-bold text-white uppercase tracking-wide shadow-lg">
+                                        Passo 1
+                                    </div>
+                                    <h3 class="text-blue-600 font-title text-lg sm:text-lg lg:text-xl mb-1 font-bold">
+                                        Assistir
+                                    </h3>
+                                    <p class="text-gray-700 text-lg sm:text-lg">
+                                        Vídeo curto (3-5 min) com história bíblica animada e divertida
+                                    </p>
+                                </div>
+                            </div>
+                </div>
+
+                <!-- Step 2 -->
+                        <div class="flex-shrink-0 w-[280px] sm:w-[320px] lg:w-[400px] group">
+                            <div class="flex flex-col h-[350px] sm:h-[400px] lg:h-[500px] rounded-xl overflow-hidden border-2 border-brand-orange/30 group-hover:border-brand-orange/70 transition-all duration-500">
+                                <!-- Image -->
+                                <div class="relative flex-1 overflow-hidden bg-transparent">
+                                    <img 
+                                        src="imagens/cumprir a missao.png" 
+                                        alt="Cumprir a Missão - Criança realizando tarefa" 
+                                        class="w-full h-full object-contain"
+                                        loading="lazy"
+                                    />
+                                </div>
+                                <!-- Content -->
+                                <div class="p-4 sm:p-5 lg:p-6 bg-white">
+                                    <div class="inline-block px-3 py-1 mb-2 bg-orange-500 rounded-lg text-lg font-bold text-white uppercase tracking-wide shadow-lg">
+                                        Passo 2
+                                    </div>
+                                    <h3 class="text-orange-500 font-title text-lg sm:text-lg lg:text-xl mb-1 font-bold">
+                                        Cumprir a Missão
+                                    </h3>
+                                    <p class="text-gray-700 text-lg sm:text-lg">
+                                        Desafio prático: "Arrume a cama", "Ore pelo vovô" ou "Faça um desenho"
+                                    </p>
+                                </div>
+                            </div>
+                </div>
+
+                <!-- Step 3 -->
+                        <div class="flex-shrink-0 w-[280px] sm:w-[320px] lg:w-[400px] group">
+                            <div class="flex flex-col h-[350px] sm:h-[400px] lg:h-[500px] rounded-xl overflow-hidden border-2 border-brand-yellow/30 group-hover:border-brand-yellow/70 transition-all duration-500">
+                                <!-- Image -->
+                                <div class="relative flex-1 overflow-hidden bg-transparent">
+                                    <img 
+                                        src="imagens/ganhar pontos.png" 
+                                        alt="Ganhar Pontos - Criança comemorando conquista" 
+                                        class="w-full h-full object-contain"
+                                        loading="lazy"
+                                    />
+                                </div>
+                                <!-- Content -->
+                                <div class="p-4 sm:p-5 lg:p-6 bg-white">
+                                    <div class="inline-block px-3 py-1 mb-2 bg-yellow-500 rounded-lg text-lg font-bold text-white uppercase tracking-wide shadow-lg">
+                                        Passo 3
+                                    </div>
+                                    <h3 class="text-yellow-500 font-title text-lg sm:text-lg lg:text-xl mb-1 font-bold">
+                                        Ganhar Pontos
+                                    </h3>
+                                    <p class="text-gray-700 text-lg sm:text-lg">
+                                        Ganha pontos, sobe de nível e desbloqueia figurinhas digitais
+                                    </p>
+                                </div>
+                            </div>
+            </div>
+
+                        <!-- Step 4 -->
+                        <div class="flex-shrink-0 w-[280px] sm:w-[320px] lg:w-[400px] group">
+                            <div class="flex flex-col h-[350px] sm:h-[400px] lg:h-[500px] rounded-xl overflow-hidden border-2 border-brand-green/30 group-hover:border-brand-green/70 transition-all duration-500">
+                                <!-- Image -->
+                                <div class="relative flex-1 overflow-hidden bg-transparent">
+                                    <img 
+                                        src="imagens/apredendo valores.png" 
+                                        alt="Aprender Valores - Jesus ensinando crianças" 
+                                        class="w-full h-full object-contain"
+                                        loading="lazy"
+                                    />
+                                </div>
+                                <!-- Content -->
+                                <div class="p-4 sm:p-5 lg:p-6 bg-white">
+                                    <div class="inline-block px-3 py-1 mb-2 bg-green-600 rounded-lg text-lg font-bold text-white uppercase tracking-wide shadow-lg">
+                                        Passo 4
+                                    </div>
+                                    <h3 class="text-green-600 font-title text-lg sm:text-lg lg:text-xl mb-1 font-bold">
+                                        Aprender Valores
+                                    </h3>
+                                    <p class="text-gray-700 text-lg sm:text-lg">
+                                        Obediência, amor, respeito e gratidão de forma prática
+                                    </p>
+                                </div>
+                            </div>
+        </div>
+
+                        <!-- Step 5 -->
+                        <div class="flex-shrink-0 w-[280px] sm:w-[320px] lg:w-[400px] group">
+                            <div class="flex flex-col h-[350px] sm:h-[400px] lg:h-[500px] rounded-xl overflow-hidden border-2 border-purple-500/30 group-hover:border-purple-500/70 transition-all duration-500">
+                                <!-- Image -->
+                                <div class="relative flex-1 overflow-hidden bg-transparent">
+                                    <img 
+                                        src="imagens/colecionr recompensas.jpeg" 
+                                        alt="Colecionar Recompensas - Baú de tesouros" 
+                                        class="w-full h-full object-contain"
+                                        loading="lazy"
+                                    />
+                                </div>
+                                <!-- Content -->
+                                <div class="p-4 sm:p-5 lg:p-6 bg-white">
+                                    <div class="inline-block px-3 py-1 mb-2 bg-purple-600 rounded-lg text-lg font-bold text-white uppercase tracking-wide shadow-lg">
+                                        Passo 5
+                                    </div>
+                                    <h3 class="text-purple-600 font-title text-lg sm:text-lg lg:text-xl mb-1 font-bold">
+                                        Colecionar Recompensas
+                                    </h3>
+                                    <p class="text-gray-700 text-lg sm:text-lg">
+                                        Medalhas, certificados e materiais para imprimir
+                                    </p>
+                                </div>
+                            </div>
+                </div>
+
+                        <!-- Step 6 -->
+                        <div class="flex-shrink-0 w-[280px] sm:w-[320px] lg:w-[400px] group">
+                            <div class="flex flex-col h-[350px] sm:h-[400px] lg:h-[500px] rounded-xl overflow-hidden border-2 border-pink-500/30 group-hover:border-pink-500/70 transition-all duration-500">
+                                <!-- Image -->
+                                <div class="relative flex-1 overflow-hidden bg-transparent">
+                                    <img 
+                                        src="imagens/conectar a familia.png" 
+                                        alt="Conectar a Família - Família unida" 
+                                        class="w-full h-full object-contain"
+                                        loading="lazy"
+                                    />
+                                </div>
+                                <!-- Content -->
+                                <div class="p-4 sm:p-5 lg:p-6 bg-white">
+                                    <div class="inline-block px-3 py-1 mb-2 bg-pink-500 rounded-lg text-lg font-bold text-white uppercase tracking-wide shadow-lg">
+                                        Passo 6
+                                    </div>
+                                    <h3 class="text-pink-600 font-title text-lg sm:text-lg lg:text-xl mb-1 font-bold">
+                                        Conectar a Família
+                                    </h3>
+                                    <p class="text-gray-700 text-lg sm:text-lg">
+                                        Pais acompanham o progresso e participam das missões
+                                    </p>
+                                </div>
+                            </div>
+            </div>
+
+                        <!-- Duplicate Set for Seamless Loop (primeiros 2 para loop perfeito) -->
+                        <!-- Step 1 (Duplicate) -->
+                        <div class="flex-shrink-0 w-[280px] sm:w-[320px] lg:w-[400px] group">
+                            <div class="flex flex-col h-[350px] sm:h-[400px] lg:h-[500px] rounded-xl overflow-hidden border-2 border-brand-blue/30 group-hover:border-brand-blue/70 transition-all duration-500 bg-white">
+                                <!-- Image -->
+                                <div class="relative flex-1 overflow-hidden">
+                                    <img 
+                                        src="imagens/assistir.jpg" 
+                                        alt="Assistir" 
+                                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                        loading="lazy"
+                                    />
+                                </div>
+                                <!-- Content -->
+                                <div class="p-4 sm:p-5 lg:p-6 bg-white">
+                                    <div class="inline-block px-3 py-1 mb-2 bg-blue-600 rounded-lg text-lg font-bold text-white uppercase tracking-wide shadow-lg">
+                                        Passo 1
+                                    </div>
+                                    <h3 class="text-blue-600 font-title text-lg sm:text-lg lg:text-xl mb-1 font-bold">
+                                        Assistir
+                                    </h3>
+                                    <p class="text-gray-700 text-lg sm:text-lg">
+                                        Vídeo curto (3-5 min) com história bíblica animada e divertida
+                                    </p>
+                                </div>
+                            </div>
+        </div>
+
+                        <!-- Step 2 (Duplicate) -->
+                        <div class="flex-shrink-0 w-[280px] sm:w-[320px] lg:w-[400px] group">
+                            <div class="flex flex-col h-[350px] sm:h-[400px] lg:h-[500px] rounded-xl overflow-hidden border-2 border-brand-orange/30 group-hover:border-brand-orange/70 transition-all duration-500 bg-white">
+                                <!-- Image -->
+                                <div class="relative flex-1 overflow-hidden">
+                                    <img 
+                                        src="imagens/cumprir a missao.png" 
+                                        alt="Cumprir a Missão" 
+                                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                        loading="lazy"
+                                    />
+                </div>
+                                <!-- Content -->
+                                <div class="p-4 sm:p-5 lg:p-6 bg-white">
+                                    <div class="inline-block px-3 py-1 mb-2 bg-orange-500 rounded-lg text-lg font-bold text-white uppercase tracking-wide shadow-lg">
+                                        Passo 2
+                                    </div>
+                                    <h3 class="text-orange-500 font-title text-lg sm:text-lg lg:text-xl mb-1 font-bold">
+                                        Cumprir a Missão
+                                    </h3>
+                                    <p class="text-gray-700 text-lg sm:text-lg">
+                                        Desafio prático: "Arrume a cama", "Ore pelo vovô" ou "Faça um desenho"
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION - TRILHA VERTICAL/HORIZONTAL -->
+    <div class="min-h-screen py-20 px-4 sm:px-6 lg:px-8 flex flex-col items-center bg-[#FFFbeb] font-sans relative overflow-hidden" style="background-image: url('data:image/svg+xml,%3Csvg width=\\'60\\' height=\\'60\\' viewBox=\\'0 0 60 60\\' xmlns=\\\'http://www.w3.org/2000/svg\\'%3E%3Cg fill=\\\'none\\' fill-rule=\\\'evenodd\\'%3E%3Cg fill=\\\'%23d97706\\' fill-opacity=\\\'0.05\\'%3E%3Cpath d=\\\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');">
+        <!-- Fundo Texturizado Overlay -->
+        <div class="absolute inset-0 pointer-events-none fixed"></div>
+
+        <div class="relative z-10 w-full max-w-5xl mx-auto space-y-32">
+            
+            <!-- --- SEÇÃO 1: COMO FUNCIONA (JORNADA) --- -->
+            <section>
+                <div class="text-center max-w-3xl mx-auto mb-20">
+                    <span class="inline-block py-1.5 px-4 rounded-full bg-amber-100 text-amber-800 text-lg font-bold mb-6 tracking-wide uppercase shadow-sm">
+                        <i class="fas fa-compass mr-2"></i>Como Funciona
+                    </span>
+                    <h2 class="font-title text-4xl md:text-6xl font-bold text-gray-900 mb-6">
+                        Mais que um App, uma <br/>
+                        <span class="text-amber-600 relative inline-block mt-2">
+                            Experiência
+                            <svg class="absolute w-full h-3 -bottom-1 left-0 text-amber-300 opacity-60" viewBox="0 0 100 10" preserveAspectRatio="none">
+                                <path d="M0 5 Q 50 10 100 5" stroke="currentColor" stroke-width="8" fill="none" />
+                            </svg>
+                        </span>
+                    </h2>
+                    <p class="text-xl text-gray-700 font-body max-w-2xl mx-auto leading-relaxed">
+                        Projetado para prender a atenção da criança no que realmente importa, transformando rotina em uma caça ao tesouro de aprendizado.
+                    </p>
+            </div>
+                <div class="relative w-full max-w-3xl mx-auto">
+                    <div class="flex flex-col items-center">
+                        <!-- Card 1: Mapa de Progresso -->
+                        <div class="relative flex flex-col items-center md:flex-row md:items-start md:space-x-8 mb-12 last:mb-0 w-full max-w-4xl z-10">
+                            <div class="hidden md:block absolute left-8 top-16 bottom-[-48px] w-1 -ml-0.5 opacity-60" style="background-image: linear-gradient(#b45309 33%, rgba(255,255,255,0) 0%); background-position: right; background-size: 4px 20px; background-repeat: repeat-y;"></div>
+                            <div class="relative flex-shrink-0 z-10 mb-6 md:mb-0">
+                                <div class="w-16 h-16 rounded-full bg-amber-100 border-4 border-amber-500 flex items-center justify-center shadow-lg transform transition-transform hover:scale-110 duration-300">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
+                                        <line x1="9" y1="3" x2="9" y2="18" />
+                                        <line x1="15" y1="6" x2="15" y2="21" />
+                                    </svg>
+                    </div>
+                                <div class="absolute -top-2 -right-2 w-6 h-6 bg-red-500 rounded-full text-white flex items-center justify-center font-bold text-lg shadow-md border-2 border-white font-sans">1</div>
+                </div>
+                            <div class="flex-1 w-full">
+                                <div class="bg-white rounded-2xl p-6 shadow-xl border-b-4 border-amber-200 relative overflow-hidden group hover:border-amber-400 transition-colors duration-300">
+                                    <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-amber-100 rounded-full opacity-50 group-hover:scale-150 transition-transform duration-500"></div>
+                                    <h3 class="text-2xl font-bold text-amber-900 mb-3 font-title">Mapa de Progresso</h3>
+                                    <p class="text-gray-700 leading-relaxed font-body">A criança visualiza sua jornada cristã como uma aventura. Cada dia completado desbloqueia o próximo passo no mapa. A sensação de avanço é viciante (no bom sentido!) e ensina constância.</p>
+                    </div>
+                </div>
+                    </div>
+                        <!-- Card 2: Missões da Vida Real -->
+                        <div class="relative flex flex-col items-center md:flex-row md:items-start md:space-x-8 mb-12 last:mb-0 w-full max-w-4xl z-10">
+                            <div class="hidden md:block absolute left-8 top-16 bottom-[-48px] w-1 -ml-0.5 opacity-60" style="background-image: linear-gradient(#b45309 33%, rgba(255,255,255,0) 0%); background-position: right; background-size: 4px 20px; background-repeat: repeat-y;"></div>
+                            <div class="relative flex-shrink-0 z-10 mb-6 md:mb-0">
+                                <div class="w-16 h-16 rounded-full bg-amber-100 border-4 border-amber-500 flex items-center justify-center shadow-lg transform transition-transform hover:scale-110 duration-300">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M10 6h11" />
+                                        <path d="M10 12h11" />
+                                        <path d="M10 18h11" />
+                                        <path d="M4 6h1" />
+                                        <path d="M4 12h1" />
+                                        <path d="M4 18h1" />
+                                    </svg>
+                </div>
+                                <div class="absolute -top-2 -right-2 w-6 h-6 bg-red-500 rounded-full text-white flex items-center justify-center font-bold text-lg shadow-md border-2 border-white font-sans">2</div>
+                    </div>
+                            <div class="flex-1 w-full">
+                                <div class="bg-white rounded-2xl p-6 shadow-xl border-b-4 border-amber-200 relative overflow-hidden group hover:border-amber-400 transition-colors duration-300">
+                                    <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-amber-100 rounded-full opacity-50 group-hover:scale-150 transition-transform duration-500"></div>
+                                    <h3 class="text-2xl font-bold text-amber-900 mb-3 font-title">Missões da Vida Real</h3>
+                                    <p class="text-gray-700 leading-relaxed font-body">O app sai da tela! Para ganhar pontos, a criança precisa cumprir tarefas edificantes como 'Arrumar a Cama', 'Orar' ou 'Dar um abraço'. Fé e obediência na prática.</p>
+                </div>
+            </div>
+                        </div>
+                        <!-- Card 3: Loja de Tesouros -->
+                        <div class="relative flex flex-col items-center md:flex-row md:items-start md:space-x-8 mb-12 last:mb-0 w-full max-w-4xl z-10">
+                            <div class="relative flex-shrink-0 z-10 mb-6 md:mb-0">
+                                <div class="w-16 h-16 rounded-full bg-amber-100 border-4 border-amber-500 flex items-center justify-center shadow-lg transform transition-transform hover:scale-110 duration-300">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M6 3h12l4 6-10 13L2 9z" />
+                                        <path d="M11 3 8 9l4 13 4-13-3-6" />
+                                        <path d="M2 9h20" />
+                                    </svg>
+                                </div>
+                                <div class="absolute -top-2 -right-2 w-6 h-6 bg-red-500 rounded-full text-white flex items-center justify-center font-bold text-lg shadow-md border-2 border-white font-sans">3</div>
+                            </div>
+                            <div class="flex-1 w-full">
+                                <div class="bg-white rounded-2xl p-6 shadow-xl border-b-4 border-amber-200 relative overflow-hidden group hover:border-amber-400 transition-colors duration-300">
+                                    <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-amber-100 rounded-full opacity-50 group-hover:scale-150 transition-transform duration-500"></div>
+                                    <h3 class="text-2xl font-bold text-amber-900 mb-3 font-title">Loja de Tesouros</h3>
+                                    <p class="text-gray-700 leading-relaxed font-body">Gamificação com propósito sagrado. Os pontos (XP) são trocados por recompensas reais: desenhos bíblicos para imprimir, certificados de coragem e wallpapers exclusivos.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- --- SEÇÃO 2: VALORES QUE TRANSFORMAM --- -->
+            <section class="relative">
+                <div class="absolute top-1/2 left-0 w-full h-1 bg-gradient-to-r from-transparent via-gray-200 to-transparent transform -translate-y-1/2 hidden md:block border-b-2 border-dashed border-gray-300 opacity-50 z-0"></div>
+                <div class="text-center max-w-3xl mx-auto mb-16 relative z-10">
+                    <span class="inline-block py-1.5 px-4 rounded-full bg-teal-100 text-teal-800 text-lg font-bold mb-6 tracking-wide uppercase shadow-sm">
+                        <i class="fas fa-heart mr-2"></i>Propósito do App
+                    </span>
+                    <h2 class="font-title text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                        Ensinando valores que <br/>
+                        <span class="text-teal-600 relative inline-block mt-2">
+                            transformam vidas
+                            <svg class="absolute w-full h-3 -bottom-1 left-0 text-teal-300 opacity-40" viewBox="0 0 100 10" preserveAspectRatio="none">
+                                <path d="M0 5 Q 50 10 100 5" stroke="currentColor" stroke-width="8" fill="none" />
+                            </svg>
+                        </span>
+                    </h2>
+                    <p class="text-lg text-gray-700 font-body max-w-2xl mx-auto leading-relaxed">
+                        Nosso app não apenas entrega conteúdo, mas ajuda a moldar o caráter cristão das crianças de forma leve e divertida.
+                    </p>
+        </div>
+                <div class="grid md:grid-cols-3 gap-6 md:gap-8 items-center max-w-6xl mx-auto px-4 relative z-10">
+                    <!-- Card 1: Foco & Atenção -->
+                    <div class="relative flex flex-col h-full bg-white rounded-3xl p-8 shadow-xl transition-all duration-300 border-b-4 hover:-translate-y-1 border-cyan-200 group">
+                        <div class="w-16 h-16 rounded-2xl bg-cyan-100 flex items-center justify-center mb-6 self-start group-hover:scale-110 transition-transform duration-300">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10" />
+                                <circle cx="12" cy="12" r="6" />
+                                <circle cx="12" cy="12" r="2" fill="#0891b2" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-cyan-900 mb-4 font-title">Foco & Atenção</h3>
+                        <p class="text-gray-600 text-lg leading-relaxed mb-6 font-body flex-grow">Atividades direcionadas que ensinam a importância de focar no que realmente importa.</p>
+                        <div class="space-y-3 mt-auto">
+                            <div class="flex items-center space-x-3">
+                                <div class="flex-shrink-0 text-cyan-500">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#0891b2">
+                                        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm-1.25 17.292l-4.5-4.5 1.762-1.762 2.738 2.734 7.238-7.238 1.762 1.762-9 9z"/>
+                                    </svg>
+                                </div>
+                                <span class="text-gray-700 font-bold text-lg font-body">Atenção plena</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="flex-shrink-0 text-cyan-500">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#0891b2">
+                                        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm-1.25 17.292l-4.5-4.5 1.762-1.762 2.738 2.734 7.238-7.238 1.762 1.762-9 9z"/>
+                                    </svg>
+                                </div>
+                                <span class="text-gray-700 font-bold text-lg font-body">Histórias de perseverança</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 2: Fé em Deus (Destaque) -->
+                    <div class="relative flex flex-col h-full bg-white rounded-3xl p-8 shadow-xl transition-all duration-300 scale-105 border-b-8 z-10 border-orange-200 group">
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-orange-500 text-white text-lg font-bold px-6 py-2.5 rounded-full shadow-lg tracking-wider uppercase whitespace-nowrap">MAIS IMPORTANTE</div>
+                        <div class="w-16 h-16 rounded-2xl bg-orange-100 flex items-center justify-center mb-6 self-start group-hover:scale-110 transition-transform duration-300">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 4L14 8H10L12 4Z" fill="#ea580c" stroke="none"/>
+                                <path d="M12 21.5C12 21.5 6 16 6 10C6 7 8 5 10 5C11 5 12 6 12 6C12 6 13 5 14 5C16 5 18 7 18 10C18 16 12 21.5 12 21.5Z" />
+                                <path d="M12 6V21" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-orange-900 mb-4 font-title">Fé em Deus</h3>
+                        <p class="text-gray-600 text-lg leading-relaxed mb-6 font-body flex-grow">Fortalecemos a confiança no Senhor através de histórias reais e experiências que conectam.</p>
+                        <div class="space-y-3 mt-auto">
+                            <div class="flex items-center space-x-3">
+                                <div class="flex-shrink-0 text-orange-500">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#ea580c">
+                                        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm-1.25 17.292l-4.5-4.5 1.762-1.762 2.738 2.734 7.238-7.238 1.762 1.762-9 9z"/>
+                                    </svg>
+                                </div>
+                                <span class="text-gray-700 font-bold text-lg font-body">Histórias de milagres</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="flex-shrink-0 text-orange-500">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#ea580c">
+                                        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm-1.25 17.292l-4.5-4.5 1.762-1.762 2.738 2.734 7.238-7.238 1.762 1.762-9 9z"/>
+                                    </svg>
+                                </div>
+                                <span class="text-gray-700 font-bold text-lg font-body">Orações guiadas</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="flex-shrink-0 text-orange-500">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#ea580c">
+                                        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm-1.25 17.292l-4.5-4.5 1.762-1.762 2.738 2.734 7.238-7.238 1.762 1.762-9 9z"/>
+                                    </svg>
+                                </div>
+                                <span class="text-gray-700 font-bold text-lg font-body">Versículos memoráveis</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 3: Respeito & Amor -->
+                    <div class="relative flex flex-col h-full bg-white rounded-3xl p-8 shadow-xl transition-all duration-300 border-b-4 hover:-translate-y-1 border-emerald-200 group">
+                        <div class="w-16 h-16 rounded-2xl bg-emerald-100 flex items-center justify-center mb-6 self-start group-hover:scale-110 transition-transform duration-300">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 4.248c-3.148-5.402-12-3.825-12 2.944 0 4.661 5.571 9.427 12 15.808 6.43-6.381 12-11.147 12-15.808 0-6.792-8.875-8.306-12-2.944z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-emerald-900 mb-4 font-title">Respeito & Amor</h3>
+                        <p class="text-gray-600 text-lg leading-relaxed mb-6 font-body flex-grow">Cultivamos a obediência aos pais e a empatia pelo próximo através de missões práticas.</p>
+                        <div class="space-y-3 mt-auto">
+                            <div class="flex items-center space-x-3">
+                                <div class="flex-shrink-0 text-emerald-500">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#059669">
+                                        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm-1.25 17.292l-4.5-4.5 1.762-1.762 2.738 2.734 7.238-7.238 1.762 1.762-9 9z"/>
+                                    </svg>
+                                </div>
+                                <span class="text-gray-700 font-bold text-lg font-body">Lições de obediência</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="flex-shrink-0 text-emerald-500">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#059669">
+                                        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm-1.25 17.292l-4.5-4.5 1.762-1.762 2.738 2.734 7.238-7.238 1.762 1.762-9 9z"/>
+                                    </svg>
+                                </div>
+                                <span class="text-gray-700 font-bold text-lg font-body">Atitudes de gentileza</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Rodapé da Seção -->
+                <div class="mt-12 flex justify-center">
+                    <div class="bg-white px-8 py-3 rounded-full shadow-sm border border-gray-100 flex items-center space-x-2 text-gray-700 text-lg font-body">
+                        <span class="text-amber-400"><i class="fas fa-star"></i></span>
+                        <span>E muito mais: <span class="font-bold text-gray-800">Gratidão</span>, <span class="font-bold text-gray-800">Paz</span>, <span class="font-bold text-gray-800">Mansidão</span> e <span class="font-bold text-gray-800">Alegria</span>.</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- --- SEÇÃO 3: UNIVERSO DE CONTEÚDO --- -->
+            <section>
+                <div class="text-center max-w-3xl mx-auto mb-20">
+                    <span class="inline-block py-1.5 px-4 rounded-full bg-blue-100 text-blue-800 text-lg font-bold mb-6 tracking-wide uppercase shadow-sm">
+                        <i class="fas fa-star mr-2"></i>Por dentro do App
+                    </span>
+                    <h2 class="font-title text-4xl md:text-6xl font-bold text-gray-900 mb-6">
+                        Um universo de <br/>
+                        <span class="text-blue-600 relative inline-block mt-2">
+                            Conteúdo Cristão
+                            <svg class="absolute w-full h-3 -bottom-1 left-0 text-blue-300 opacity-60" viewBox="0 0 100 10" preserveAspectRatio="none">
+                                <path d="M0 5 Q 50 10 100 5" stroke="currentColor" stroke-width="8" fill="none" />
+                            </svg>
+                        </span>
+                    </h2>
+                    <p class="text-xl text-gray-700 font-body max-w-2xl mx-auto leading-relaxed">
+                        Reunimos tudo o que seu filho precisa para crescer na fé enquanto se diverte, em um ambiente 100% seguro.
+                    </p>
+                </div>
+                <div class="relative w-full max-w-3xl mx-auto pb-12">
+                    <div class="flex flex-col items-center">
+                        <!-- Card 1: Vídeo Aulas -->
+                        <div class="relative flex flex-col items-center md:flex-row md:items-start md:space-x-8 mb-12 last:mb-0 w-full max-w-4xl z-10">
+                            <div class="hidden md:block absolute left-8 top-16 bottom-[-48px] w-1 -ml-0.5 opacity-60" style="background-image: linear-gradient(#b45309 33%, rgba(255,255,255,0) 0%); background-position: right; background-size: 4px 20px; background-repeat: repeat-y;"></div>
+                            <div class="relative flex-shrink-0 z-10 mb-6 md:mb-0">
+                                <div class="w-16 h-16 rounded-full bg-red-100 border-4 border-red-500 flex items-center justify-center shadow-lg transform transition-transform hover:scale-110 duration-300">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10" />
+                                        <polygon points="10 8 16 12 10 16 10 8" fill="#dc2626" stroke="none" />
+                                        <polygon points="10 8 16 12 10 16 10 8" stroke="#dc2626" fill="none" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="flex-1 w-full">
+                                <div class="bg-white rounded-2xl p-6 shadow-xl border-b-4 border-red-200 relative overflow-hidden group hover:border-red-400 transition-colors duration-300">
+                                    <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-red-100 rounded-full opacity-50 group-hover:scale-150 transition-transform duration-500"></div>
+                                    <h3 class="text-2xl font-bold text-red-900 mb-3 font-title">Vídeo Aulas</h3>
+                                    <p class="text-gray-700 leading-relaxed font-body">Animações de alta qualidade com histórias bíblicas que ensinam princípios eternos de forma cativante para os pequenos.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 2: Tarefas Reais -->
+                        <div class="relative flex flex-col items-center md:flex-row md:items-start md:space-x-8 mb-12 last:mb-0 w-full max-w-4xl z-10">
+                            <div class="hidden md:block absolute left-8 top-16 bottom-[-48px] w-1 -ml-0.5 opacity-60" style="background-image: linear-gradient(#b45309 33%, rgba(255,255,255,0) 0%); background-position: right; background-size: 4px 20px; background-repeat: repeat-y;"></div>
+                            <div class="relative flex-shrink-0 z-10 mb-6 md:mb-0">
+                                <div class="w-16 h-16 rounded-full bg-emerald-100 border-4 border-emerald-500 flex items-center justify-center shadow-lg transform transition-transform hover:scale-110 duration-300">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M10 6h11" />
+                                        <path d="M10 12h11" />
+                                        <path d="M10 18h11" />
+                                        <path d="M4 6h1" />
+                                        <path d="M4 12h1" />
+                                        <path d="M4 18h1" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="flex-1 w-full">
+                                <div class="bg-white rounded-2xl p-6 shadow-xl border-b-4 border-emerald-200 relative overflow-hidden group hover:border-emerald-400 transition-colors duration-300">
+                                    <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-emerald-100 rounded-full opacity-50 group-hover:scale-150 transition-transform duration-500"></div>
+                                    <h3 class="text-2xl font-bold text-emerald-900 mb-3 font-title">Tarefas Reais</h3>
+                                    <p class="text-gray-700 leading-relaxed font-body">Desafios práticos que incentivam bons comportamentos, obediência aos pais e disciplina diária com muita diversão.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 3: Gamificação -->
+                        <div class="relative flex flex-col items-center md:flex-row md:items-start md:space-x-8 mb-12 last:mb-0 w-full max-w-4xl z-10">
+                            <div class="hidden md:block absolute left-8 top-16 bottom-[-48px] w-1 -ml-0.5 opacity-60" style="background-image: linear-gradient(#b45309 33%, rgba(255,255,255,0) 0%); background-position: right; background-size: 4px 20px; background-repeat: repeat-y;"></div>
+                            <div class="relative flex-shrink-0 z-10 mb-6 md:mb-0">
+                                <div class="w-16 h-16 rounded-full bg-yellow-100 border-4 border-yellow-500 flex items-center justify-center shadow-lg transform transition-transform hover:scale-110 duration-300">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M8 21h8" />
+                                        <path d="M12 17v4" />
+                                        <path d="M7 4h10" />
+                                        <path d="M17 4v3a5 5 0 0 1-10 0V4" />
+                                        <path d="M20 9a3 3 0 0 0-3-3" />
+                                        <path d="M7 6a3 3 0 0 0-3 3" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="flex-1 w-full">
+                                <div class="bg-white rounded-2xl p-6 shadow-xl border-b-4 border-yellow-200 relative overflow-hidden group hover:border-yellow-400 transition-colors duration-300">
+                                    <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-yellow-100 rounded-full opacity-50 group-hover:scale-150 transition-transform duration-500"></div>
+                                    <h3 class="text-2xl font-bold text-yellow-900 mb-3 font-title">Gamificação</h3>
+                                    <p class="text-gray-700 leading-relaxed font-body">Sistema completo de medalhas e Níveis de Fé. Quanto mais a criança aprende, mais ela conquista recompensas virtuais.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 4: Materiais PDF -->
+                        <div class="relative flex flex-col items-center md:flex-row md:items-start md:space-x-8 mb-12 last:mb-0 w-full max-w-4xl z-10">
+                            <div class="relative flex-shrink-0 z-10 mb-6 md:mb-0">
+                                <div class="w-16 h-16 rounded-full bg-purple-100 border-4 border-purple-500 flex items-center justify-center shadow-lg transform transition-transform hover:scale-110 duration-300">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="6 9 6 2 18 2 18 9" />
+                                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                                        <rect x="6" y="14" width="12" height="8" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="flex-1 w-full">
+                                <div class="bg-white rounded-2xl p-6 shadow-xl border-b-4 border-purple-200 relative overflow-hidden group hover:border-purple-400 transition-colors duration-300">
+                                    <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-purple-100 rounded-full opacity-50 group-hover:scale-150 transition-transform duration-500"></div>
+                                    <h3 class="text-2xl font-bold text-purple-900 mb-3 font-title">Materiais PDF</h3>
+                                    <p class="text-gray-700 leading-relaxed font-body">Centenas de atividades para imprimir e colorir. Momentos de conexão em família longe das telas.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Botão Final (Call to Action) -->
+                    <div class="flex flex-col items-center md:flex-row md:items-center md:space-x-8 mt-12 md:pl-8 justify-center md:justify-start">
+                        <div class="hidden md:flex w-16 h-16 items-center justify-center z-10">
+                            <div class="w-4 h-4 bg-amber-400 rounded-full animate-bounce"></div>
+                        </div>
+                        <a href="#offer" class="group relative bg-brand-orange hover:bg-orange-500 text-white text-xl font-black py-5 px-10 rounded-2xl shadow-[0_10px_0_rgb(194,65,12)] active:shadow-none active:translate-y-[10px] transition-all duration-150 overflow-hidden flex items-center justify-center">
+                            <span class="relative z-10 flex items-center gap-3 uppercase whitespace-nowrap">
+                                Começar a Aventura Agora
+                                <i class="fas fa-play bg-white/20 p-2 rounded-full text-lg group-hover:scale-125 transition"></i>
+                            </span>
+                            <div class="absolute top-0 -left-full w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent skew-x-12 group-hover:animate-[shimmer_1s_infinite]"></div>
+                        </a>
+                    </div>
+                </div>
+    </section>
+        </div>
+    </div>
+
+    <!-- CHRISTMAS SPECIAL (SEASONAL) -->
+
+    <section class="py-16 bg-christmas-red relative overflow-hidden">
+
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/snow.png')] opacity-20"></div>
+
+        <div class="container mx-auto px-4 relative z-10">
+
+            <div class="bg-brand-dark/30 backdrop-blur-md rounded-3xl p-8 md:p-12 border border-white/10 flex flex-col md:flex-row items-center gap-10">
+
+                <div class="md:w-1/2 text-center md:text-left text-white">
+
+                    <div class="inline-block bg-white text-christmas-red font-bold px-3 py-1 rounded text-lg mb-4 uppercase tracking-wider">Bônus Exclusivo</div>
+
+                    <h2 class="font-title text-3xl md:text-5xl mb-4">Especial de Natal <br><span class="text-christmas-gold">Incluso no App!</span></h2>
+
+                    <p class="text-lg opacity-90 mb-6">Em dezembro, o App se transforma! Um calendário do advento digital com 25 dias de histórias sobre o nascimento de Jesus. Tire o foco do Papai Noel e coloque no Salvador.</p>
+
+                    <ul class="text-lg space-y-2 mb-8">
+
+                        <li><i class="fas fa-star text-christmas-gold mr-2"></i> A Estrela de Belém</li>
+
+                        <li><i class="fas fa-gift text-christmas-gold mr-2"></i> Os Presentes dos Reis Magos</li>
+
+                        <li><i class="fas fa-baby text-christmas-gold mr-2"></i> O Bebê na Manjedoura</li>
+
+                    </ul>
+
+                </div>
+
+                <div class="md:w-1/2 relative flex items-center justify-center">
+
+                    <!-- Carrossel de Cards de Natal -->
+                    <div class="overflow-hidden relative w-full max-w-xs">
+                        <div class="flex animate-carousel-natal" style="width: calc(300% + 1.5rem);">
+                            <!-- Card 1: Nasceu o Rei! -->
+                            <div class="flex-shrink-0" style="width: calc(33.333% - 0.5rem); margin-right: 0.5rem;">
+                                <div class="w-full flex flex-col">
+                                    <img src="especial natal/jesus.png" alt="Nasceu o Rei!" class="w-full h-auto rounded-t-xl border-4 border-b-0 border-christmas-gold">
+                                    <div class="bg-white rounded-b-xl border-4 border-t-0 border-christmas-gold p-2 shadow-2xl">
+                                        <p class="font-title text-brand-dark text-center text-lg">Nasceu o Rei!</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Card 2: Natal com Jesus -->
+                            <div class="flex-shrink-0" style="width: calc(33.333% - 0.5rem); margin-right: 0.5rem;">
+                                <div class="w-full flex flex-col">
+                                    <img src="especial natal/noel.png" alt="Natal com Jesus" class="w-full h-auto rounded-t-xl border-4 border-b-0 border-white">
+                                    <div class="bg-white rounded-b-xl border-4 border-t-0 border-white p-2 shadow-2xl">
+                                        <p class="font-title text-brand-dark text-center text-lg">Natal com Jesus</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 3: A Estrela de Belém -->
+                            <div class="flex-shrink-0" style="width: calc(33.333% - 0.5rem); margin-right: 0.5rem;">
+                                <div class="w-full flex flex-col">
+                                    <img src="especial natal/noel 1.png" alt="A Estrela de Belém" class="w-full h-auto rounded-t-xl border-4 border-b-0 border-christmas-gold">
+                                    <div class="bg-white rounded-b-xl border-4 border-t-0 border-christmas-gold p-2 shadow-2xl">
+                                        <p class="font-title text-brand-dark text-center text-lg">A Estrela de Belém</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Duplicação para loop infinito -->
+                            <!-- Card 1: Nasceu o Rei! -->
+                            <div class="flex-shrink-0" style="width: calc(33.333% - 0.5rem); margin-right: 0.5rem;">
+                                <div class="w-full flex flex-col">
+                                    <img src="especial natal/jesus.png" alt="Nasceu o Rei!" class="w-full h-auto rounded-t-xl border-4 border-b-0 border-christmas-gold">
+                                    <div class="bg-white rounded-b-xl border-4 border-t-0 border-christmas-gold p-2 shadow-2xl">
+                                        <p class="font-title text-brand-dark text-center text-lg">Nasceu o Rei!</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 2: Natal com Jesus -->
+                            <div class="flex-shrink-0" style="width: calc(33.333% - 0.5rem); margin-right: 0.5rem;">
+                                <div class="w-full flex flex-col">
+                                    <img src="especial natal/noel.png" alt="Natal com Jesus" class="w-full h-auto rounded-t-xl border-4 border-b-0 border-white">
+                                    <div class="bg-white rounded-b-xl border-4 border-t-0 border-white p-2 shadow-2xl">
+                                        <p class="font-title text-brand-dark text-center text-lg">Natal com Jesus</p>
+                                    </div>
+                                </div>
+                    </div>
+
+                            <!-- Card 3: A Estrela de Belém -->
+                            <div class="flex-shrink-0" style="width: calc(33.333% - 0.5rem); margin-right: 0.5rem;">
+                                <div class="w-full flex flex-col">
+                                    <img src="especial natal/noel 1.png" alt="A Estrela de Belém" class="w-full h-auto rounded-t-xl border-4 border-b-0 border-christmas-gold">
+                                    <div class="bg-white rounded-b-xl border-4 border-t-0 border-christmas-gold p-2 shadow-2xl">
+                                        <p class="font-title text-brand-dark text-center text-lg">A Estrela de Belém</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- BONUS SECTION -->
+    <section class="py-20 bg-brand-dark text-white relative overflow-hidden">
+        <!-- Sky Background -->
+        <div class="absolute inset-0 bg-gradient-to-b from-sky-700 via-sky-600 to-blue-500 z-0"></div>
+        
+        <!-- Realistic Clouds - Nuvens Realistas e Infantis -->
+        <!-- Cloud 1 - Top Left -->
+        <div class="absolute top-16 left-8 animate-float-fast opacity-70 z-0">
+            <svg width="180" height="100" viewBox="0 0 180 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="40" cy="50" rx="35" ry="30" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="70" cy="45" rx="40" ry="35" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="100" cy="50" rx="35" ry="30" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="65" cy="60" rx="45" ry="25" fill="white" fill-opacity="0.85"/>
+            </svg>
+        </div>
+        
+        <!-- Cloud 2 - Top Center -->
+        <div class="absolute top-24 left-1/3 animate-float-delayed opacity-65 z-0">
+            <svg width="160" height="90" viewBox="0 0 160 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="30" cy="45" rx="30" ry="25" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="60" cy="40" rx="35" ry="30" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="90" cy="45" rx="30" ry="25" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="60" cy="55" rx="40" ry="20" fill="white" fill-opacity="0.85"/>
+            </svg>
+        </div>
+        
+        <!-- Cloud 3 - Top Right -->
+        <div class="absolute top-12 right-12 animate-float-fast opacity-60 z-0">
+            <svg width="200" height="110" viewBox="0 0 200 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="45" cy="55" rx="40" ry="35" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="80" cy="50" rx="45" ry="40" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="115" cy="55" rx="40" ry="35" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="80" cy="65" rx="50" ry="30" fill="white" fill-opacity="0.85"/>
+            </svg>
+        </div>
+
+        <!-- Cloud 4 - Middle Left -->
+        <div class="absolute top-1/3 left-4 animate-float opacity-55 z-0">
+            <svg width="150" height="85" viewBox="0 0 150 85" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="25" cy="42" rx="28" ry="24" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="55" cy="38" rx="32" ry="28" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="85" cy="42" rx="28" ry="24" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="55" cy="52" rx="38" ry="18" fill="white" fill-opacity="0.85"/>
+            </svg>
+        </div>
+        
+        <!-- Cloud 5 - Middle Right -->
+        <div class="absolute top-1/2 right-8 animate-float-delayed opacity-50 z-0">
+            <svg width="170" height="95" viewBox="0 0 170 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="35" cy="47" rx="32" ry="28" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="65" cy="42" rx="38" ry="33" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="95" cy="47" rx="32" ry="28" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="65" cy="57" rx="42" ry="22" fill="white" fill-opacity="0.85"/>
+            </svg>
+        </div>
+
+        <!-- Cloud 6 - Bottom Left -->
+        <div class="absolute bottom-32 left-1/4 animate-float-fast opacity-60 z-0">
+            <svg width="190" height="105" viewBox="0 0 190 105" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="42" cy="52" rx="38" ry="33" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="75" cy="47" rx="43" ry="38" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="108" cy="52" rx="38" ry="33" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="75" cy="62" rx="48" ry="28" fill="white" fill-opacity="0.85"/>
+            </svg>
+        </div>
+
+        <!-- Cloud 7 - Bottom Right -->
+        <div class="absolute bottom-20 right-16 animate-float opacity-55 z-0">
+            <svg width="165" height="92" viewBox="0 0 165 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="33" cy="46" rx="30" ry="26" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="63" cy="41" rx="36" ry="31" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="93" cy="46" rx="30" ry="26" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="63" cy="56" rx="40" ry="20" fill="white" fill-opacity="0.85"/>
+            </svg>
+        </div>
+
+        <!-- Cloud 8 - Center (Large) -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-float-delayed opacity-40 z-0">
+            <svg width="220" height="120" viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="50" cy="60" rx="45" ry="40" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="90" cy="55" rx="50" ry="45" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="130" cy="60" rx="45" ry="40" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="90" cy="70" rx="55" ry="32" fill="white" fill-opacity="0.85"/>
+            </svg>
+        </div>
+        
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10 z-0" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 30px 30px;"></div>
+        
+        <div class="max-w-6xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-12">
+                <span class="bg-brand-yellow text-brand-dark px-4 py-1 rounded-full text-lg font-bold uppercase tracking-wider mb-4 inline-block font-title">Oferta Especial</span>
+                <h2 class="font-title text-4xl md:text-5xl mb-4">O que você recebe hoje?</h2>
+                <p class="opacity-80 text-lg font-body">Ao garantir seu acesso agora, liberamos automaticamente:</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                
+                <!-- Visual Stack (Card Effect) -->
+                <div class="relative h-80 md:h-96 w-full flex items-center justify-center perspective-1000">
+                    <!-- Layer 3 (Back) -->
+                    <div class="absolute transform translate-x-8 -translate-y-8 md:translate-x-12 md:-translate-y-12 w-64 h-80 bg-brand-blue rounded-2xl shadow-xl opacity-60 transition duration-500 hover:translate-y-[-60px]"></div>
+                    <!-- Layer 2 (Middle) -->
+                    <div class="absolute transform translate-x-4 -translate-y-4 md:translate-x-6 md:-translate-y-6 w-64 h-80 bg-brand-orange rounded-2xl shadow-xl flex items-center justify-center transition duration-500 hover:translate-y-[-40px]">
+                        <i class="fas fa-gift text-white text-6xl opacity-50"></i>
+                    </div>
+                    <!-- Layer 1 (Front - Phone Style) -->
+                    <div class="absolute transform rotate-[-5deg] hover:rotate-0 transition duration-500 w-60 bg-white rounded-3xl shadow-2xl border-4 border-gray-100 overflow-hidden z-10 group">
+                        <div class="bg-gray-50 h-80 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-brand-yellow/10 opacity-0 group-hover:opacity-100 transition duration-500"></div>
+                            <div class="w-20 h-20 bg-brand-yellow rounded-full flex items-center justify-center text-4xl mb-6 shadow-lg transform group-hover:scale-110 transition">🦁</div>
+                            <p class="text-brand-dark font-bold text-xl font-title">App Completo</p>
+                            <p class="text-gray-600 text-lg mt-2 font-body font-bold uppercase tracking-wide">Versão Gamificada 2.0</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- List of Items -->
+                <div class="space-y-4 font-body">
+                    <!-- Item 1: Módulo de Natal (Bonus Highlight) -->
+                    <div class="bg-gradient-to-r from-white/10 to-transparent backdrop-blur-sm p-5 rounded-2xl flex items-center gap-5 border border-brand-yellow/50 hover:bg-white/10 transition relative overflow-hidden cursor-default group">
+                        <div class="absolute -right-8 -top-8 bg-brand-yellow text-brand-dark text-[10px] font-bold w-24 h-24 flex items-end justify-center pb-2 rotate-45 shadow-sm z-10">BÔNUS</div>
+                        <div class="w-14 h-14 bg-brand-orange rounded-2xl flex items-center justify-center text-2xl shrink-0 text-white shadow-lg group-hover:scale-110 transition">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-title text-xl mb-1 text-brand-yellow">Módulo Especial de Natal</h4>
+                            <p class="text-lg opacity-80 leading-relaxed"><strong>"O Nascimento do Rei"</strong> - 25 dias de histórias focadas no verdadeiro sentido do Natal.</p>
+                        </div>
+                    </div>
+                    <!-- Item 2: Certificado -->
+                    <div class="bg-white/5 backdrop-blur-sm p-5 rounded-2xl flex items-center gap-5 border border-white/10 hover:bg-white/10 hover:border-brand-blue/50 transition cursor-default group">
+                        <div class="w-14 h-14 bg-yellow-500 rounded-2xl flex items-center justify-center text-2xl shrink-0 text-white shadow-lg group-hover:scale-110 transition">
+                            <i class="fas fa-certificate"></i>
+                </div>
+                        <div>
+                            <h4 class="font-title text-xl mb-1">Certificado Oficial</h4>
+                            <p class="text-lg opacity-80 leading-relaxed"><strong>"Pequeno Discípulo"</strong> - Arquivo digital em alta resolução com design de luxo.</p>
+                        </div>
+                    </div>
+                    <!-- Item 3: Guia de Orações -->
+                    <div class="bg-white/5 backdrop-blur-sm p-5 rounded-2xl flex items-center gap-5 border border-white/10 hover:bg-white/10 hover:border-brand-blue/50 transition cursor-default group">
+                        <div class="w-14 h-14 bg-brand-blue rounded-2xl flex items-center justify-center text-2xl shrink-0 text-white shadow-lg group-hover:scale-110 transition">
+                            <i class="fas fa-praying-hands"></i>
+                </div>
+                        <div>
+                            <h4 class="font-title text-xl mb-1">Guia de Orações</h4>
+                            <p class="text-lg opacity-80 leading-relaxed"><strong>"30 Dias de Intercessão"</strong> - Ebook para os pais com roteiro de oração diária pelos filhos.</p>
+                        </div>
+                    </div>
+                    <!-- Item 4: Wallpapers -->
+                    <div class="bg-white/5 backdrop-blur-sm p-5 rounded-2xl flex items-center gap-5 border border-white/10 hover:bg-white/10 hover:border-brand-blue/50 transition cursor-default group">
+                        <div class="w-14 h-14 bg-purple-500 rounded-2xl flex items-center justify-center text-2xl shrink-0 text-white shadow-lg group-hover:scale-110 transition">
+                            <i class="fas fa-image"></i>
+                </div>
+                        <div>
+                            <h4 class="font-title text-xl mb-1">Pack de Wallpapers</h4>
+                            <p class="text-lg opacity-80 leading-relaxed"><strong>"Heróis da Fé"</strong> - Coleção de 10 fundos de tela com ilustrações de personagens bíblicos e versículos.</p>
+            </div>
+        </div>
+                    <!-- Item 5: Cronograma Visual -->
+                    <div class="bg-white/5 backdrop-blur-sm p-5 rounded-2xl flex items-center gap-5 border border-white/10 hover:bg-white/10 hover:border-brand-blue/50 transition cursor-default group">
+                        <div class="w-14 h-14 bg-green-500 rounded-2xl flex items-center justify-center text-2xl shrink-0 text-white shadow-lg group-hover:scale-110 transition">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-title text-xl mb-1">Cronograma Visual</h4>
+                            <p class="text-lg opacity-80 leading-relaxed"><strong>Planner Digital</strong> - Tabela visual colorida (Manhã/Tarde/Noite) para seguir a rotina diária.</p>
+                        </div>
+                    </div>
+                    <!-- Item 6: Masterclass -->
+                    <div class="bg-white/5 backdrop-blur-sm p-5 rounded-2xl flex items-center gap-5 border border-white/10 hover:bg-white/10 hover:border-brand-blue/50 transition cursor-default group">
+                        <div class="w-14 h-14 bg-brand-orange rounded-2xl flex items-center justify-center text-2xl shrink-0 text-white shadow-lg group-hover:scale-110 transition">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-title text-xl mb-1">Masterclass</h4>
+                            <p class="text-lg opacity-80 leading-relaxed"><strong>"Blindagem Digital"</strong> - Aula de 20 minutos ensinando como configurar Controle Parental no YouTube e Google.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCIAL PROOF (CAROUSEL) -->
+
+    <section class="py-20 bg-gradient-to-b from-gray-50 to-white relative overflow-hidden">
+
+        <!-- Decorative Elements -->
+        <div class="absolute top-0 left-0 w-72 h-72 bg-brand-blue/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-brand-orange/5 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
+
+        <div class="container mx-auto px-4 relative z-10">
+
+            <!-- Header -->
+            <div class="text-center mb-16">
+                <span class="bg-brand-blue/10 text-brand-blue px-4 py-1 rounded-full text-lg font-bold uppercase tracking-wider mb-4 inline-block shadow-sm">
+                    <i class="fas fa-heart text-brand-orange mr-1"></i> Depoimentos Reais
+                </span>
+                <h2 class="font-title text-4xl md:text-5xl text-brand-dark mb-4 leading-tight">
+                    O que as famílias estão <br><span class="text-brand-blue">dizendo</span> ❤️
+                </h2>
+                <p class="text-gray-700 text-lg max-w-2xl mx-auto">
+                    Histórias reais de transformação e crescimento espiritual
+                </p>
+            </div>
+
+            <!-- Carousel Container -->
+            <div class="overflow-hidden relative max-w-7xl mx-auto">
+                <div class="flex animate-carousel-testimonials" style="width: calc(200%);">
+                    
+                    <!-- First Set of Testimonials -->
+                    <!-- Testimonial 1 -->
+                    <div class="flex-shrink-0 w-full md:w-80 px-4">
+                        <div class="bg-white p-8 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 h-full flex flex-col group hover:border-brand-blue/30">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-gradient-to-br from-purple-400 to-purple-600 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4 shadow-lg group-hover:scale-110 transition-transform">M</div>
+                                <div class="flex-1">
+                                    <p class="font-title text-lg font-bold text-brand-dark">Mariana Costa</p>
+                                    <p class="text-lg text-gray-600 mb-2">Mãe de João, 5 anos</p>
+                                    <div class="flex text-brand-yellow text-lg">
+                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 text-lg leading-relaxed italic flex-1 mb-4">
+                                "Meu filho de 5 anos pedia celular toda hora. Agora ele pede para 'fazer a missão de Jesus'. A mudança no comportamento foi incrível! Ele está mais calmo e interessado em aprender sobre a Bíblia."
+                            </p>
+                            <div class="pt-4 border-t border-gray-100">
+                                <i class="fas fa-quote-left text-brand-blue/30 text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="flex-shrink-0 w-full md:w-80 px-4">
+                        <div class="bg-white p-8 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 h-full flex flex-col group hover:border-brand-orange/30">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4 shadow-lg group-hover:scale-110 transition-transform">R</div>
+                                <div class="flex-1">
+                                    <p class="font-title text-lg font-bold text-brand-dark">Ricardo Alves</p>
+                                    <p class="text-lg text-gray-600 mb-2">Pai de Sofia, 7 anos</p>
+                                    <div class="flex text-brand-yellow text-lg">
+                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 text-lg leading-relaxed italic flex-1 mb-4">
+                                "Achei que seria só mais um joguinho, mas o conteúdo é profundo e a linguagem muito acessível. Vale cada centavo. Minha filha adora as missões e já está decorando versículos!"
+                            </p>
+                            <div class="pt-4 border-t border-gray-100">
+                                <i class="fas fa-quote-left text-brand-orange/30 text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="flex-shrink-0 w-full md:w-80 px-4">
+                        <div class="bg-white p-8 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 h-full flex flex-col group hover:border-brand-green/30">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-gradient-to-br from-pink-400 to-pink-600 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4 shadow-lg group-hover:scale-110 transition-transform">C</div>
+                                <div class="flex-1">
+                                    <p class="font-title text-lg font-bold text-brand-dark">Carla Dias</p>
+                                    <p class="text-lg text-gray-600 mb-2">Mãe de Lucas, 6 anos</p>
+                                    <div class="flex text-brand-yellow text-lg">
+                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 text-lg leading-relaxed italic flex-1 mb-4">
+                                "O especial de Natal está lindo! Finalmente um material que explica o verdadeiro significado sem ser chato. Meu filho entendeu que o Natal é sobre Jesus, não sobre presentes."
+                            </p>
+                            <div class="pt-4 border-t border-gray-100">
+                                <i class="fas fa-quote-left text-brand-green/30 text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 4 -->
+                    <div class="flex-shrink-0 w-full md:w-80 px-4">
+                        <div class="bg-white p-8 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 h-full flex flex-col group hover:border-brand-blue/30">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4 shadow-lg group-hover:scale-110 transition-transform">A</div>
+                                <div class="flex-1">
+                                    <p class="font-title text-lg font-bold text-brand-dark">Ana Paula</p>
+                                    <p class="text-lg text-gray-600 mb-2">Mãe de Maria, 8 anos</p>
+                                    <div class="flex text-brand-yellow text-lg">
+                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 text-lg leading-relaxed italic flex-1 mb-4">
+                                "Como educadora cristã, fiquei impressionada com a qualidade do conteúdo. As histórias são fiéis à Bíblia e as atividades realmente engajam as crianças. Recomendo 100%!"
+                            </p>
+                            <div class="pt-4 border-t border-gray-100">
+                                <i class="fas fa-quote-left text-brand-blue/30 text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 5 -->
+                    <div class="flex-shrink-0 w-full md:w-80 px-4">
+                        <div class="bg-white p-8 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 h-full flex flex-col group hover:border-brand-orange/30">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-gradient-to-br from-indigo-400 to-indigo-600 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4 shadow-lg group-hover:scale-110 transition-transform">P</div>
+                                <div class="flex-1">
+                                    <p class="font-title text-lg font-bold text-brand-dark">Paulo Silva</p>
+                                    <p class="text-lg text-gray-600 mb-2">Pai de Pedro, 5 anos</p>
+                                    <div class="flex text-brand-yellow text-lg">
+                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 text-lg leading-relaxed italic flex-1 mb-4">
+                                "O sistema de recompensas funciona perfeitamente! Meu filho está mais motivado a fazer as tarefas e está aprendendo valores bíblicos de forma natural. Excelente investimento!"
+                            </p>
+                            <div class="pt-4 border-t border-gray-100">
+                                <i class="fas fa-quote-left text-brand-orange/30 text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 6 -->
+                    <div class="flex-shrink-0 w-full md:w-80 px-4">
+                        <div class="bg-white p-8 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 h-full flex flex-col group hover:border-brand-green/30">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-gradient-to-br from-teal-400 to-teal-600 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4 shadow-lg group-hover:scale-110 transition-transform">J</div>
+                                <div class="flex-1">
+                                    <p class="font-title text-lg font-bold text-brand-dark">Juliana Santos</p>
+                                    <p class="text-lg text-gray-600 mb-2">Mãe de Gabriel, 6 anos</p>
+                                    <div class="flex text-brand-yellow text-lg">
+                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 text-lg leading-relaxed italic flex-1 mb-4">
+                                "A área de pais é muito completa. Os bônus são incríveis, especialmente o guia de orações. Estamos usando como família e tem fortalecido nossa fé juntos!"
+                            </p>
+                            <div class="pt-4 border-t border-gray-100">
+                                <i class="fas fa-quote-left text-brand-green/30 text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Duplicate Set for Infinite Loop -->
+                    <!-- Testimonial 1 (Duplicate) -->
+                    <div class="flex-shrink-0 w-full md:w-80 px-4">
+                        <div class="bg-white p-8 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 h-full flex flex-col group hover:border-brand-blue/30">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-gradient-to-br from-purple-400 to-purple-600 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4 shadow-lg group-hover:scale-110 transition-transform">M</div>
+                                <div class="flex-1">
+                                    <p class="font-title text-lg font-bold text-brand-dark">Mariana Costa</p>
+                                    <p class="text-lg text-gray-600 mb-2">Mãe de João, 5 anos</p>
+                                    <div class="flex text-brand-yellow text-lg">
+                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 text-lg leading-relaxed italic flex-1 mb-4">
+                                "Meu filho de 5 anos pedia celular toda hora. Agora ele pede para 'fazer a missão de Jesus'. A mudança no comportamento foi incrível! Ele está mais calmo e interessado em aprender sobre a Bíblia."
+                            </p>
+                            <div class="pt-4 border-t border-gray-100">
+                                <i class="fas fa-quote-left text-brand-blue/30 text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 (Duplicate) -->
+                    <div class="flex-shrink-0 w-full md:w-80 px-4">
+                        <div class="bg-white p-8 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 h-full flex flex-col group hover:border-brand-orange/30">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4 shadow-lg group-hover:scale-110 transition-transform">R</div>
+                                <div class="flex-1">
+                                    <p class="font-title text-lg font-bold text-brand-dark">Ricardo Alves</p>
+                                    <p class="text-lg text-gray-600 mb-2">Pai de Sofia, 7 anos</p>
+                                    <div class="flex text-brand-yellow text-lg">
+                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 text-lg leading-relaxed italic flex-1 mb-4">
+                                "Achei que seria só mais um joguinho, mas o conteúdo é profundo e a linguagem muito acessível. Vale cada centavo. Minha filha adora as missões e já está decorando versículos!"
+                            </p>
+                            <div class="pt-4 border-t border-gray-100">
+                                <i class="fas fa-quote-left text-brand-orange/30 text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3 (Duplicate) -->
+                    <div class="flex-shrink-0 w-full md:w-80 px-4">
+                        <div class="bg-white p-8 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 h-full flex flex-col group hover:border-brand-green/30">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-gradient-to-br from-pink-400 to-pink-600 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4 shadow-lg group-hover:scale-110 transition-transform">C</div>
+                                <div class="flex-1">
+                                    <p class="font-title text-lg font-bold text-brand-dark">Carla Dias</p>
+                                    <p class="text-lg text-gray-600 mb-2">Mãe de Lucas, 6 anos</p>
+                                    <div class="flex text-brand-yellow text-lg">
+                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 text-lg leading-relaxed italic flex-1 mb-4">
+                                "O especial de Natal está lindo! Finalmente um material que explica o verdadeiro significado sem ser chato. Meu filho entendeu que o Natal é sobre Jesus, não sobre presentes."
+                            </p>
+                            <div class="pt-4 border-t border-gray-100">
+                                <i class="fas fa-quote-left text-brand-green/30 text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section id="offer" class="py-24 bg-brand-blue relative overflow-hidden">
+        <!-- Sky Background -->
+        <div class="absolute inset-0 bg-gradient-to-b from-sky-700 via-sky-600 to-blue-500 z-0"></div>
+        
+        <!-- Realistic Clouds - Nuvens Realistas e Infantis -->
+        <!-- Cloud 1 - Top Left -->
+        <div class="absolute top-16 left-8 animate-float-fast opacity-70 z-0">
+            <svg width="180" height="100" viewBox="0 0 180 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="40" cy="50" rx="35" ry="30" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="70" cy="45" rx="40" ry="35" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="100" cy="50" rx="35" ry="30" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="65" cy="60" rx="45" ry="25" fill="white" fill-opacity="0.85"/>
+            </svg>
+        </div>
+        
+        <!-- Cloud 2 - Top Center -->
+        <div class="absolute top-24 left-1/3 animate-float-delayed opacity-65 z-0">
+            <svg width="160" height="90" viewBox="0 0 160 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="30" cy="45" rx="30" ry="25" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="60" cy="40" rx="35" ry="30" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="90" cy="45" rx="30" ry="25" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="60" cy="55" rx="40" ry="20" fill="white" fill-opacity="0.85"/>
+            </svg>
+        </div>
+        
+        <!-- Cloud 3 - Top Right -->
+        <div class="absolute top-12 right-12 animate-float-fast opacity-60 z-0">
+            <svg width="200" height="110" viewBox="0 0 200 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="45" cy="55" rx="40" ry="35" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="80" cy="50" rx="45" ry="40" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="115" cy="55" rx="40" ry="35" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="80" cy="65" rx="50" ry="30" fill="white" fill-opacity="0.85"/>
+            </svg>
+        </div>
+
+        <!-- Cloud 4 - Middle Left -->
+        <div class="absolute top-1/3 left-4 animate-float opacity-55 z-0">
+            <svg width="150" height="85" viewBox="0 0 150 85" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="25" cy="42" rx="28" ry="24" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="55" cy="38" rx="32" ry="28" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="85" cy="42" rx="28" ry="24" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="55" cy="52" rx="38" ry="18" fill="white" fill-opacity="0.85"/>
+            </svg>
+        </div>
+        
+        <!-- Cloud 5 - Middle Right -->
+        <div class="absolute top-1/2 right-8 animate-float-delayed opacity-50 z-0">
+            <svg width="170" height="95" viewBox="0 0 170 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="35" cy="47" rx="32" ry="28" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="65" cy="42" rx="38" ry="33" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="95" cy="47" rx="32" ry="28" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="65" cy="57" rx="42" ry="22" fill="white" fill-opacity="0.85"/>
+            </svg>
+        </div>
+
+        <!-- Cloud 6 - Bottom Left -->
+        <div class="absolute bottom-32 left-1/4 animate-float-fast opacity-60 z-0">
+            <svg width="190" height="105" viewBox="0 0 190 105" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="42" cy="52" rx="38" ry="33" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="75" cy="47" rx="43" ry="38" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="108" cy="52" rx="38" ry="33" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="75" cy="62" rx="48" ry="28" fill="white" fill-opacity="0.85"/>
+            </svg>
+        </div>
+
+        <!-- Cloud 7 - Bottom Right -->
+        <div class="absolute bottom-20 right-16 animate-float opacity-55 z-0">
+            <svg width="165" height="92" viewBox="0 0 165 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="33" cy="46" rx="30" ry="26" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="63" cy="41" rx="36" ry="31" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="93" cy="46" rx="30" ry="26" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="63" cy="56" rx="40" ry="20" fill="white" fill-opacity="0.85"/>
+            </svg>
+        </div>
+
+        <!-- Cloud 8 - Center (Large) -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-float-delayed opacity-40 z-0">
+            <svg width="220" height="120" viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="50" cy="60" rx="45" ry="40" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="90" cy="55" rx="50" ry="45" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="130" cy="60" rx="45" ry="40" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="90" cy="70" rx="55" ry="32" fill="white" fill-opacity="0.85"/>
+            </svg>
+        </div>
+        
+        <div class="max-w-5xl mx-auto px-6 relative z-10">
+            
+            <!-- Header -->
+            <div class="text-center mb-16">
+                <span class="bg-white/20 text-white px-4 py-1 rounded-full text-lg font-bold uppercase tracking-wider mb-4 inline-block shadow-sm backdrop-blur-sm">
+                    <i class="fas fa-crown text-brand-yellow mr-1"></i> Escolha o Plano Ideal
+                </span>
+                <h2 class="font-title text-4xl md:text-5xl text-white mb-4 leading-tight">
+                    Planos que se adaptam à sua <br> <span class="text-brand-yellow">jornada familiar</span>
+                </h2>
+                <p class="text-white text-xl max-w-2xl mx-auto">
+                    Do básico ao completo, temos o plano perfeito para fortalecer a fé do seu filho.
+                </p>
+                    </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-center max-w-4xl mx-auto">
+
+                <!-- CARD 1: AVENTUREIRO (Básico) -->
+                <div class="bg-white p-8 rounded-[2rem] shadow-xl hover:shadow-2xl transition duration-300 relative group border border-transparent hover:border-blue-100">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4 text-brand-blue text-2xl group-hover:scale-110 transition">
+                        <i class="fas fa-compass"></i>
+            </div>
+
+                    <h3 class="font-title text-2xl text-brand-dark text-center mb-1">Aventureiro</h3>
+                    <p class="text-center text-lg text-gray-400 mb-6">Para conhecer o App</p>
+                    
+                    <div class="text-center mb-8">
+                        <span class="text-2xl font-bold text-brand-dark align-top">R$</span>
+                        <span class="text-5xl font-extrabold text-brand-dark tracking-tighter">17</span>
+                        <span class="text-xl font-bold text-brand-dark">,90</span>
+                        <p class="text-lg text-gray-400 uppercase font-bold mt-1">Pagamento Único</p>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-lg text-gray-700">
+                            <span class="check-circle"><i class="fas fa-check"></i></span> Acesso por 1 Ano
+                        </li>
+                        <li class="flex items-center gap-3 text-lg text-gray-700">
+                            <span class="check-circle"><i class="fas fa-check"></i></span> App Gamificado
+                        </li>
+                        <li class="flex items-center gap-3 text-lg text-gray-400">
+                            <span class="cross-circle"><i class="fas fa-times"></i></span> <span class="line-through decoration-gray-300">Sem Kit Offline</span>
+                        </li>
+                    </ul>
+
+                    <a href="#offer" class="group relative block w-full bg-brand-orange/65 hover:bg-brand-orange/75 text-white text-xl font-black py-5 px-10 rounded-2xl shadow-[0_10px_0_rgb(194,65,12,0.65)] active:shadow-none active:translate-y-[10px] transition-all duration-150 overflow-hidden flex items-center justify-center">
+                        <span class="relative z-10 flex items-center justify-center gap-3 uppercase whitespace-nowrap">
+                            Selecionar Básico
+                            <i class="fas fa-play bg-white/40 p-2 rounded-full text-lg group-hover:scale-125 transition"></i>
+                        </span>
+                        <div class="absolute top-0 -left-full w-full h-full bg-gradient-to-r from-transparent via-white/50 to-transparent skew-x-12 group-hover:animate-[shimmer_1s_infinite]"></div>
+                    </a>
+                </div>
+
+                <!-- CARD 2: GUARDIÃO (Premium) -->
+                <div class="bg-white p-8 rounded-[2rem] shadow-2xl relative transform md:scale-105 z-10 border-4 border-brand-orange">
+                    <!-- Floating Badge -->
+                    <div class="absolute -top-5 left-1/2 transform -translate-x-1/2 bg-brand-orange text-white px-6 py-2 rounded-full text-sm font-bold uppercase tracking-widest shadow-lg shadow-orange-500/30 text-center whitespace-nowrap">
+                        MAIS ESCOLHIDO
+                    </div>
+
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4 text-brand-orange text-2xl mt-2 animate-bounce-slow">
+                        <i class="fas fa-crown"></i>
+                    </div>
+
+                    <h3 class="font-title text-3xl text-brand-dark text-center mb-1">Guardião</h3>
+                    <p class="text-center text-lg text-brand-orange font-bold mb-6">Experiência Completa + Bônus</p>
+                    
+                    <div class="text-center mb-8">
+                        <span class="text-2xl font-bold text-brand-dark align-top">R$</span>
+                        <span class="text-6xl font-extrabold text-brand-dark tracking-tighter">37</span>
+                        <span class="text-xl font-bold text-brand-dark">,90</span>
+                        <p class="text-lg text-gray-400 uppercase font-bold mt-1">Pagamento Único</p>
+                    </div>
+
+                    <ul class="space-y-4 mb-8 pl-2">
+                        <li class="flex items-center gap-3 text-lg text-gray-800 font-bold">
+                            <span class="check-circle"><i class="fas fa-check"></i></span> Acesso VITALÍCIO
+                        </li>
+                        <li class="flex items-center gap-3 text-lg text-gray-800 font-bold">
+                            <span class="check-circle"><i class="fas fa-check"></i></span> App Gamificado Completo
+                        </li>
+                        <li class="flex items-center gap-3 text-lg text-gray-800 font-bold">
+                            <span class="check-circle"><i class="fas fa-check"></i></span> Módulo Especial de Natal
+                        </li>
+                        <li class="flex items-center gap-3 text-lg text-gray-800 font-bold">
+                            <span class="check-circle"><i class="fas fa-check"></i></span> Certificado Oficial
+                        </li>
+                        <li class="flex items-center gap-3 text-lg text-gray-800 font-bold">
+                            <span class="check-circle"><i class="fas fa-check"></i></span> Guia de Orações
+                        </li>
+                        <li class="flex items-center gap-3 text-lg text-gray-800 font-bold">
+                            <span class="check-circle"><i class="fas fa-check"></i></span> Pack de Wallpapers
+                        </li>
+                        <li class="flex items-center gap-3 text-lg text-gray-800 font-bold">
+                            <span class="check-circle"><i class="fas fa-check"></i></span> Cronograma Visual
+                        </li>
+                        <li class="flex items-center gap-3 text-lg text-gray-800 font-bold">
+                            <span class="check-circle"><i class="fas fa-check"></i></span> Masterclass
+                        </li>
+                    </ul>
+                    
+                    <a href="#offer" class="group relative block w-full bg-brand-orange hover:bg-orange-500 text-white text-xl font-black py-5 px-10 rounded-2xl shadow-[0_10px_0_rgb(194,65,12)] active:shadow-none active:translate-y-[10px] transition-all duration-150 overflow-hidden flex items-center justify-center">
+                        <span class="relative z-10 flex items-center justify-center gap-3 uppercase whitespace-nowrap">
+                            QUERO O PACOTE COMPLETO
+                            <i class="fas fa-play bg-white/20 p-2 rounded-full text-lg group-hover:scale-125 transition"></i>
+                        </span>
+                        <div class="absolute top-0 -left-full w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent skew-x-12 group-hover:animate-[shimmer_1s_infinite]"></div>
+                    </a>
+                    
+                    <p class="text-center text-lg text-gray-400 mt-4 font-bold">Economia de R$ 98,00</p>
+                    </div>
+
+                        </div>
+
+                </div>
+    </section>
+
+    <!-- GUARANTEE SECTION -->
+    <section class="min-h-[700px] py-32 px-4 relative overflow-hidden" style="background-color: #FFFbeb; background-image: url('data:image/svg+xml,%3Csvg width=\\'60\\' height=\\'60\\' viewBox=\\'0 0 60 60\\' xmlns=\\\'http://www.w3.org/2000/svg\\'%3E%3Cg fill=\\\'none\\' fill-rule=\\\'evenodd\\'%3E%3Cg fill=\\\'%23d97706\\' fill-opacity=\\\'0.05\\'%3E%3Cpath d=\\\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');">
+        <div class="flex items-center justify-center">
+            <div class="relative w-full max-w-3xl mt-16">
+                
+                <!-- Elementos Decorativos de Fundo (Efeito Mapa/Pergaminho) -->
+                <div class="absolute top-0 left-0 w-full h-full bg-amber-100 transform -rotate-1 rounded-[2.5rem] shadow-sm z-0"></div>
+                <div class="absolute top-0 left-0 w-full h-full transform rotate-1 rounded-[2.5rem] shadow-xl z-10 border-b-8 border-amber-200" style="background-color: #FFFbeb;"></div>
+
+                <!-- Conteúdo Principal -->
+                <div class="relative z-20 px-8 pb-12 pt-0 md:px-12 md:pb-16 text-center flex flex-col items-center">
+                    
+                    <!-- Selo de Garantia GIGANTE (Margem Negativa Ajustada) -->
+                    <div class="-mt-32 mb-10 relative z-30">
+                        <div class="w-64 h-64 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center shadow-2xl border-8 transform hover:scale-105 transition-transform duration-300 mx-auto" style="border-color: #FFFbeb;">
+                            <svg width="128" height="128" viewBox="0 0 24 24" fill="none" stroke="#FFFbeb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="drop-shadow-md">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                <path d="m9 12 2 2 4-4" />
+                            </svg>
+                    </div>
+                        <div class="absolute -bottom-6 left-1/2 transform -translate-x-1/2 bg-amber-800 text-amber-100 text-xl font-bold px-8 py-3 rounded-full uppercase tracking-wider border-4 whitespace-nowrap shadow-lg" style="border-color: #FFFbeb;">
+                            Risco Zero
+                </div>
+            </div>
+
+                    <!-- Badge de Garantia -->
+                    <div class="mb-6">
+                        <span class="inline-flex items-center gap-2 bg-amber-600 text-white px-6 py-2 rounded-full text-lg font-bold uppercase tracking-wider shadow-lg">
+                            <i class="fas fa-shield-check"></i> Garantia 100%
+                        </span>
+                    </div>
+
+                    <h2 class="font-title text-3xl md:text-5xl font-bold text-gray-900 mb-4 mt-4">
+                        Teste o Devocionalzinho Kids por <br class="hidden md:block"/> <span class="text-amber-600 text-4xl md:text-6xl font-extrabold">14 Dias</span>
+                    </h2>
+                    
+                    <!-- Cronômetro -->
+                    <div class="mb-6">
+                        <div class="inline-flex items-center gap-3 bg-amber-600 text-white px-6 py-3 rounded-full shadow-lg">
+                            <i class="fas fa-clock text-xl"></i>
+                            <span class="text-2xl md:text-3xl font-bold font-mono" id="countdown-timer">14:59</span>
+                        </div>
+                    </div>
+
+                    <p class="text-xl md:text-2xl text-gray-800 mb-6 max-w-xl leading-relaxed font-body font-semibold">
+                        Se seu filho não amar a jornada, devolvemos <span class="text-amber-700 font-bold">100% do seu investimento</span>.
+                    </p>
+
+                    <p class="text-lg md:text-xl text-gray-700 mb-8 max-w-xl leading-relaxed font-body">
+                        Sem perguntas. Sem burocracia. Sem letras miúdas. Você testa com total segurança.
+                    </p>
+
+                    <!-- Elementos de Confiança -->
+                    <div class="w-full max-w-2xl mb-8 space-y-4">
+                        <div class="bg-amber-50 rounded-xl p-5 border-2 border-amber-200 flex items-start space-x-4 text-left shadow-sm">
+                            <div class="flex-shrink-0 w-10 h-10 bg-amber-600 rounded-full flex items-center justify-center">
+                                <i class="fas fa-lock text-white"></i>
+                            </div>
+                            <div>
+                                <p class="text-lg font-bold text-gray-800 mb-1">Compra 100% Segura</p>
+                                <p class="text-base text-gray-600 font-body">
+                                    Sua compra é processada com segurança bancária criptografada. Seus dados estão totalmente protegidos.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-amber-50 rounded-xl p-5 border-2 border-amber-200 flex items-start space-x-4 text-left shadow-sm">
+                            <div class="flex-shrink-0 w-10 h-10 bg-amber-600 rounded-full flex items-center justify-center">
+                                <i class="fas fa-undo text-white"></i>
+                            </div>
+                            <div>
+                                <p class="text-lg font-bold text-gray-800 mb-1">Reembolso Rápido</p>
+                                <p class="text-base text-gray-600 font-body">
+                                    Processamos seu reembolso em até 48 horas. Sem complicações.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#offer" class="group relative bg-brand-orange hover:bg-orange-500 text-white text-xl font-black py-5 px-10 rounded-2xl shadow-[0_10px_0_rgb(194,65,12)] active:shadow-none active:translate-y-[10px] transition-all duration-150 overflow-hidden w-full md:w-auto flex items-center justify-center">
+                        <span class="relative z-10 flex items-center justify-center gap-3 uppercase whitespace-nowrap">
+                            Sim! Quero Testar Sem Risco
+                            <i class="fas fa-play bg-white/20 p-2 rounded-full text-lg group-hover:scale-125 transition"></i>
+                        </span>
+                        <div class="absolute top-0 -left-full w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent skew-x-12 group-hover:animate-[shimmer_1s_infinite]"></div>
+                    </a>
+
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 flex flex-col items-center bg-[#FFFbeb] font-sans relative z-10">
+        <div class="w-full max-w-3xl">
+            <!-- Cabeçalho da Seção -->
+            <div class="text-center mb-12">
+                <h2 class="font-title text-4xl md:text-5xl font-bold text-[#011627] mb-6">
+                    Perguntas Frequentes
+                </h2>
+                <p class="text-gray-700 font-body text-lg">
+                    Tire suas dúvidas sobre o Devocionalzinho Kids
+                </p>
+            </div>
+
+            <!-- Lista de Perguntas -->
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-4 hover:shadow-md transition-shadow duration-200">
+                    <button class="faq-button w-full text-left px-6 py-5 flex justify-between items-center focus:outline-none bg-white hover:bg-gray-50 transition-colors">
+                        <span class="font-bold text-gray-800 font-body text-lg pr-4">Funciona em qual celular?</span>
+                        <span class="text-[#F3752B] transform transition-transform duration-300 flex-shrink-0">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F3752B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="faq-answer px-6 text-gray-700 font-body leading-relaxed transition-all duration-300 ease-in-out bg-gray-50 border-t border-gray-100 max-h-0 py-0 opacity-0 overflow-hidden">
+                        O Devocionalzinho Kids é uma plataforma web otimizada que funciona em qualquer dispositivo com acesso à internet: celulares (Android e iPhone), tablets, iPads e computadores. Não ocupa espaço na memória do seu celular!
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="faq-item bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-4 hover:shadow-md transition-shadow duration-200">
+                    <button class="faq-button w-full text-left px-6 py-5 flex justify-between items-center focus:outline-none bg-white hover:bg-gray-50 transition-colors">
+                        <span class="font-bold text-gray-800 font-body text-lg pr-4">Preciso pagar mensalidade?</span>
+                        <span class="text-[#F3752B] transform transition-transform duration-300 flex-shrink-0">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F3752B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="faq-answer px-6 text-gray-700 font-body leading-relaxed transition-all duration-300 ease-in-out bg-gray-50 border-t border-gray-100 max-h-0 py-0 opacity-0 overflow-hidden">
+                        Não! O acesso ao pacote principal é vitalício com pagamento único. Você paga uma vez e seu filho pode usar para sempre, incluindo todas as atualizações futuras de conteúdo.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="faq-item bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-4 hover:shadow-md transition-shadow duration-200">
+                    <button class="faq-button w-full text-left px-6 py-5 flex justify-between items-center focus:outline-none bg-white hover:bg-gray-50 transition-colors">
+                        <span class="font-bold text-gray-800 font-body text-lg pr-4">Serve para qual idade?</span>
+                        <span class="text-[#F3752B] transform transition-transform duration-300 flex-shrink-0">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F3752B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="faq-answer px-6 text-gray-700 font-body leading-relaxed transition-all duration-300 ease-in-out bg-gray-50 border-t border-gray-100 max-h-0 py-0 opacity-0 overflow-hidden">
+                        Nossa metodologia foi desenvolvida especialmente para crianças de 3 a 10 anos. Para os menores (3-5 anos), as histórias visuais prendem a atenção. Para os maiores (6-10 anos), as missões e gamificação criam engajamento real.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="faq-item bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-4 hover:shadow-md transition-shadow duration-200">
+                    <button class="faq-button w-full text-left px-6 py-5 flex justify-between items-center focus:outline-none bg-white hover:bg-gray-50 transition-colors">
+                        <span class="font-bold text-gray-800 font-body text-lg pr-4">Como recebo o acesso?</span>
+                        <span class="text-[#F3752B] transform transition-transform duration-300 flex-shrink-0">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F3752B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="faq-answer px-6 text-gray-700 font-body leading-relaxed transition-all duration-300 ease-in-out bg-gray-50 border-t border-gray-100 max-h-0 py-0 opacity-0 overflow-hidden">
+                        Assim que o pagamento for confirmado, você receberá um e-mail com seu login e senha exclusivos para acessar a plataforma imediatamente.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 5 -->
+                <div class="faq-item bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-4 hover:shadow-md transition-shadow duration-200">
+                    <button class="faq-button w-full text-left px-6 py-5 flex justify-between items-center focus:outline-none bg-white hover:bg-gray-50 transition-colors">
+                        <span class="font-bold text-gray-800 font-body text-lg pr-4">Como recebo os bônus?</span>
+                        <span class="text-[#F3752B] transform transition-transform duration-300 flex-shrink-0">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F3752B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="faq-answer px-6 text-gray-700 font-body leading-relaxed transition-all duration-300 ease-in-out bg-gray-50 border-t border-gray-100 max-h-0 py-0 opacity-0 overflow-hidden">
+                        Todos os bônus extras são liberados automaticamente dentro da sua área de membros junto com o conteúdo principal. Você poderá baixá-los e imprimi-los quando quiser!
+                    </div>
+                </div>
+
+                <!-- FAQ Item 6 -->
+                <div class="faq-item bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-4 hover:shadow-md transition-shadow duration-200">
+                    <button class="faq-button w-full text-left px-6 py-5 flex justify-between items-center focus:outline-none bg-white hover:bg-gray-50 transition-colors">
+                        <span class="font-bold text-gray-800 font-body text-lg pr-4">Tem suporte em caso de dúvidas?</span>
+                        <span class="text-[#F3752B] transform transition-transform duration-300 flex-shrink-0">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F3752B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="faq-answer px-6 text-gray-700 font-body leading-relaxed transition-all duration-300 ease-in-out bg-gray-50 border-t border-gray-100 max-h-0 py-0 opacity-0 overflow-hidden">
+                        Sim, com certeza! Temos grupos exclusivos no WhatsApp para suporte rápido e interação. Nossa equipe está pronta para te ajudar com qualquer dificuldade técnica ou dúvida sobre o conteúdo.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botão de Dúvida Extra -->
+            <div class="text-center mt-12">
+                <p class="text-gray-600 font-body text-lg mb-4">Ainda tem alguma dúvida?</p>
+                <a href="#" class="group relative bg-brand-orange hover:bg-orange-500 text-white text-lg font-black py-4 px-8 rounded-2xl shadow-[0_8px_0_rgb(194,65,12)] active:shadow-none active:translate-y-[8px] transition-all duration-150 overflow-hidden flex items-center justify-center mx-auto gap-3">
+                    <i class="fab fa-whatsapp text-xl relative z-10"></i>
+                    <span class="relative z-10 uppercase whitespace-nowrap">Falar com Suporte no WhatsApp</span>
+                    <div class="absolute top-0 -left-full w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent skew-x-12 group-hover:animate-[shimmer_1s_infinite]"></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // FAQ Accordion Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const faqButtons = document.querySelectorAll('.faq-button');
+            
+            faqButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const faqItem = this.closest('.faq-item');
+                    const answer = faqItem.querySelector('.faq-answer');
+                    const icon = this.querySelector('svg').parentElement;
+                    const isOpen = answer.classList.contains('max-h-96');
+                    
+                    // Close all other items
+                    document.querySelectorAll('.faq-answer').forEach(item => {
+                        if (item !== answer) {
+                            item.classList.remove('max-h-96', 'py-5', 'opacity-100');
+                            item.classList.add('max-h-0', 'py-0', 'opacity-0');
+                        }
+                    });
+                    
+                    document.querySelectorAll('.faq-button svg').forEach(svg => {
+                        svg.parentElement.classList.remove('rotate-180');
+                    });
+                    
+                    // Toggle current item
+                    if (isOpen) {
+                        answer.classList.remove('max-h-96', 'py-5', 'opacity-100');
+                        answer.classList.add('max-h-0', 'py-0', 'opacity-0');
+                        icon.classList.remove('rotate-180');
+                    } else {
+                        answer.classList.remove('max-h-0', 'py-0', 'opacity-0');
+                        answer.classList.add('max-h-96', 'py-5', 'opacity-100');
+                        icon.classList.add('rotate-180');
+                    }
+                });
+            });
+        });
+
+        // Countdown Timer - 14:59
+        function startCountdown() {
+            const timerElement = document.getElementById('countdown-timer');
+            if (!timerElement) return;
+            
+            let minutes = 14;
+            let seconds = 59;
+            
+            function updateTimer() {
+                const mins = String(minutes).padStart(2, '0');
+                const secs = String(seconds).padStart(2, '0');
+                timerElement.textContent = `${mins}:${secs}`;
+                
+                if (seconds > 0) {
+                    seconds--;
+                } else {
+                    if (minutes > 0) {
+                        minutes--;
+                        seconds = 59;
+                    } else {
+                        // Reset to 14:59 when it reaches 00:00
+                        minutes = 14;
+                        seconds = 59;
+                    }
+                }
+            }
+            
+            // Update immediately
+            updateTimer();
+            
+            // Update every second
+            setInterval(updateTimer, 1000);
+        }
+        
+        // Start countdown when page loads
+        document.addEventListener('DOMContentLoaded', startCountdown);
+    </script>
+
+    <!-- FOOTER -->
+
+    <footer class="relative py-16 overflow-hidden bg-brand-blue">
+        
+        <!-- Background Sky Blue -->
+        <div class="absolute inset-0 bg-gradient-to-b from-sky-700 via-sky-600 to-blue-500 z-0"></div>
+        
+        <!-- Realistic Clouds - Nuvens Realistas e Infantis -->
+        <!-- Cloud 1 - Top Left -->
+        <div class="absolute top-8 left-8 animate-float-fast opacity-70 z-0">
+            <svg width="180" height="100" viewBox="0 0 180 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="40" cy="50" rx="35" ry="30" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="70" cy="45" rx="40" ry="35" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="100" cy="50" rx="35" ry="30" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="65" cy="60" rx="45" ry="25" fill="white" fill-opacity="0.85"/>
+            </svg>
+        </div>
+        
+        <!-- Cloud 2 - Top Center -->
+        <div class="absolute top-16 left-1/3 animate-float-delayed opacity-65 z-0">
+            <svg width="160" height="90" viewBox="0 0 160 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="30" cy="45" rx="30" ry="25" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="60" cy="40" rx="35" ry="30" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="90" cy="45" rx="30" ry="25" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="60" cy="55" rx="40" ry="20" fill="white" fill-opacity="0.85"/>
+            </svg>
+        </div>
+        
+        <!-- Cloud 3 - Top Right -->
+        <div class="absolute top-4 right-12 animate-float-fast opacity-60 z-0">
+            <svg width="200" height="110" viewBox="0 0 200 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="45" cy="55" rx="40" ry="35" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="80" cy="50" rx="45" ry="40" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="115" cy="55" rx="40" ry="35" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="80" cy="65" rx="50" ry="30" fill="white" fill-opacity="0.85"/>
+            </svg>
+        </div>
+        
+        <!-- Cloud 4 - Bottom Left -->
+        <div class="absolute bottom-16 left-1/4 animate-float-fast opacity-60 z-0">
+            <svg width="190" height="105" viewBox="0 0 190 105" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="42" cy="52" rx="38" ry="33" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="75" cy="47" rx="43" ry="38" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="108" cy="52" rx="38" ry="33" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="75" cy="62" rx="48" ry="28" fill="white" fill-opacity="0.85"/>
+            </svg>
+        </div>
+
+        <!-- Cloud 5 - Bottom Right -->
+        <div class="absolute bottom-8 right-16 animate-float opacity-55 z-0">
+            <svg width="165" height="92" viewBox="0 0 165 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="33" cy="46" rx="30" ry="26" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="63" cy="41" rx="36" ry="31" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="93" cy="46" rx="30" ry="26" fill="white" fill-opacity="0.9"/>
+                <ellipse cx="63" cy="56" rx="40" ry="20" fill="white" fill-opacity="0.85"/>
+            </svg>
+        </div>
+
+        <!-- Content -->
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <img src="logo (1).png" alt="Devocionalzinho Kids" class="mx-auto mb-6 max-w-xs md:max-w-md h-auto drop-shadow-lg">
+            <div class="flex justify-center gap-6 mb-8">
+                <a href="#" class="hover:text-brand-orange transition transform hover:scale-110"><i class="fab fa-instagram text-3xl text-brand-orange drop-shadow-md"></i></a>
+                <a href="#" class="hover:text-brand-orange transition transform hover:scale-110"><i class="fab fa-youtube text-3xl text-brand-orange drop-shadow-md"></i></a>
+                <a href="#" class="hover:text-brand-orange transition transform hover:scale-110"><i class="fas fa-envelope text-3xl text-brand-orange drop-shadow-md"></i></a>
+            </div>
+            <p class="text-white text-lg drop-shadow-sm">&copy; 2025 Devocionalzinho Kids. Todos os direitos reservados.<br>Feito com fé para famílias cristãs.</p>
+        </div>
+
+    </footer>
+
+    <!-- Proteção Anti-Cópia -->
+    <script>
+        // Bloquear clique direito
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            return false;
+        });
+
+        // Bloquear teclas de copiar (Ctrl+C, Cmd+C, Ctrl+U, F12, etc)
+        document.addEventListener('keydown', function(e) {
+            // Ctrl+C / Cmd+C (Copiar)
+            if ((e.ctrlKey || e.metaKey) && e.keyCode === 67) {
+                e.preventDefault();
+                return false;
+            }
+            // Ctrl+X / Cmd+X (Cortar)
+            if ((e.ctrlKey || e.metaKey) && e.keyCode === 88) {
+                e.preventDefault();
+                return false;
+            }
+            // Ctrl+U / Cmd+U (Ver código fonte)
+            if ((e.ctrlKey || e.metaKey) && e.keyCode === 85) {
+                e.preventDefault();
+                return false;
+            }
+            // Ctrl+S / Cmd+S (Salvar)
+            if ((e.ctrlKey || e.metaKey) && e.keyCode === 83) {
+                e.preventDefault();
+                return false;
+            }
+            // F12 (DevTools)
+            if (e.keyCode === 123) {
+                e.preventDefault();
+                return false;
+            }
+            // Ctrl+Shift+I / Cmd+Option+I (DevTools)
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.keyCode === 73) {
+                e.preventDefault();
+                return false;
+            }
+            // Ctrl+Shift+J / Cmd+Option+J (Console)
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.keyCode === 74) {
+                e.preventDefault();
+                return false;
+            }
+            // Ctrl+Shift+C / Cmd+Option+C (Inspecionar)
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.keyCode === 67) {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        // Bloquear copiar, cortar e colar
+        document.addEventListener('copy', function(e) {
+            e.preventDefault();
+            return false;
+        });
+
+        document.addEventListener('cut', function(e) {
+            e.preventDefault();
+            return false;
+        });
+
+        document.addEventListener('paste', function(e) {
+            e.preventDefault();
+            return false;
+        });
+
+        // Bloquear seleção de texto
+        document.addEventListener('selectstart', function(e) {
+            e.preventDefault();
+            return false;
+        });
+
+        // Bloquear arrastar imagens
+        document.addEventListener('dragstart', function(e) {
+            e.preventDefault();
+            return false;
+        });
+
+        // Desabilitar Print Screen (limitado, mas adiciona uma camada)
+        document.addEventListener('keyup', function(e) {
+            if (e.key === 'PrintScreen') {
+                navigator.clipboard.writeText('');
+                alert('Screenshots estão desabilitadas neste site.');
+            }
+        });
+
+        // Detectar DevTools aberto (Chrome/Edge)
+        const devtools = /./;
+        devtools.toString = function() {
+            this.opened = true;
+        }
+
+        setInterval(function() {
+            console.log(devtools);
+            console.clear();
+        }, 1000);
+    </script>
+
+</body>
+
+</html>

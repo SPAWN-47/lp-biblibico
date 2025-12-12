@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Fundo com cor da marca (teal/blue) -->
+  <rect width="100" height="100" rx="20" fill="#2EC4B6"/>
+  
+  <!-- Ícone branco - Coração com cruz (representando amor e fé) -->
+  <g transform="translate(50, 50)">
+    <!-- Coração -->
+    <path d="M 0,-15 
+             C -8,-20 -20,-15 -20,-5 
+             C -20,5 -10,15 0,25 
+             C 10,15 20,5 20,-5 
+             C 20,-15 8,-20 0,-15 Z" 
+          fill="white" 
+          opacity="0.95"/>
+    
+    <!-- Cruz no centro do coração -->
+    <rect x="-2" y="-8" width="4" height="16" fill="#2EC4B6" rx="2"/>
+    <rect x="-8" y="-2" width="16" height="4" fill="#2EC4B6" rx="2"/>
+  </g>
+</svg>
+

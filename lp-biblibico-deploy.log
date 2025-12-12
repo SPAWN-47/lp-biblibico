@@ -1,0 +1,27 @@
+Vercel CLI 49.2.0
+The "--name" option is deprecated (https://vercel.link/name-flag)
+Retrieving project…
+Deploying hub-focusmidia/lp-biblibico
+Uploading [--------------------] (0.0B/37KB)
+Uploading [========------------] (16.0KB/37KB)
+Uploading [=================---] (32.0KB/37KB)
+Uploading [====================] (37.0KB/37KB)
+Inspect: https://vercel.com/hub-focusmidia/lp-biblibico/DE1h7iivrixR29L3wpWLgXrcT1CP [2s]
+Production: https://lp-biblibico-odbvi7ujb-hub-focusmidia.vercel.app [2s]
+https://lp-biblibico-odbvi7ujb-hub-focusmidia.vercel.appQueued...
+Queued...
+Building: Running build in Washington, D.C., USA (East) – iad1
+Building: Build machine configuration: 2 cores, 8 GB
+Building: Retrieving list of deployment files...
+Building: Previous build caches not available.
+Building: Downloading 1 deployment files...
+Building: Running "vercel build"
+Building: Vercel CLI 49.1.2
+Building: Build Completed in /vercel/output [17ms]
+Building: Deploying outputs...
+[2K[1A[2K[GProduction: https://lp-biblibico-odbvi7ujb-hub-focusmidia.vercel.app [7s]
+Completing...
+
+Common next commands:
+- `vercel inspect lp-biblibico-odbvi7ujb-hub-focusmidia.vercel.app --logs`
+- `vercel redeploy lp-biblibico-odbvi7ujb-hub-focusmidia.vercel.app`
